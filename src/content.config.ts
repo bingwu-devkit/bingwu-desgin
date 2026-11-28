@@ -38,7 +38,7 @@ const styles = defineCollection({
 			accentText: z.string(),
 			radiusPx: z.number(),
 			styleVariant: z
-				.enum(['supabase', 'vercel', 'linear', 'generic'])
+				.enum(['supabase', 'vercel', 'linear', 'sentry', 'posthog', 'generic'])
 				.default('generic'),
 		}),
 		swatches: z.array(

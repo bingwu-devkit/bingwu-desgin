@@ -172,6 +172,163 @@ const heightClass = size === 'detail' ? 'h-52' : 'h-40';
 					</div>
 				</div>
 			</div>
+		) : tokens.styleVariant === 'sentry' ? (
+			<div
+				class="flex h-full w-full flex-col text-[10px]"
+				style={`background:${tokens.bg}; color:${tokens.text};`}
+			>
+				<div
+					class="flex h-7 items-center justify-between px-3"
+					style={`border-bottom:1px solid ${tokens.border}; background:${tokens.surface};`}
+				>
+					<div class="flex items-center gap-1.5">
+						<span class="h-2.5 w-2.5 rounded-[3px]" style={`background:${tokens.accent};`} />
+						<span class="font-mono-code text-[10px] opacity-90">issues / production</span>
+					</div>
+					<div class="flex items-center gap-1.5">
+						<span
+							class="rounded px-1.5 py-0.5 font-mono-code text-[9px]"
+							style={`background:${tokens.bg}; border:1px solid ${tokens.border}; color:${tokens.muted};`}
+						>
+							24h
+						</span>
+						<span
+							class="rounded px-1.5 py-0.5 font-mono-code text-[9px] font-semibold"
+							style="background:#C2EF4E; color:#150F23;"
+						>
+							LIVE
+						</span>
+					</div>
+				</div>
+				<div class="flex flex-1 overflow-hidden">
+					<div
+						class="flex w-11 flex-col gap-2 p-2"
+						style={`border-right:1px solid ${tokens.border}; background:#1A122B;`}
+					>
+						<div class="h-1.5 w-6 rounded-full" style={`background:${tokens.accent};`} />
+						<div class="h-1.5 w-5 rounded-full opacity-30" style={`background:${tokens.text};`} />
+						<div class="h-1.5 w-6 rounded-full opacity-20" style={`background:${tokens.text};`} />
+						<div class="h-1.5 w-4 rounded-full opacity-20" style={`background:${tokens.text};`} />
+					</div>
+					<div class="flex flex-1 flex-col justify-between gap-2 p-2.5">
+						<div
+							class="flex items-end justify-between px-2.5 py-1.5"
+							style={`background:${tokens.surface}; border:1px solid ${tokens.border}; border-radius:${tokens.radiusPx}px;`}
+						>
+							<div class="flex items-end gap-1">
+								<span class="h-2.5 w-1.5 rounded-xs opacity-45" style={`background:${tokens.accent};`} />
+								<span class="h-3.5 w-1.5 rounded-xs opacity-65" style={`background:${tokens.accent};`} />
+								<span class="h-5 w-1.5 rounded-xs" style="background:#FA7FAA;" />
+								<span class="h-4 w-1.5 rounded-xs opacity-80" style={`background:${tokens.accent};`} />
+								<span class="h-2.5 w-1.5 rounded-xs opacity-50" style={`background:${tokens.accent};`} />
+								<span class="h-3 w-1.5 rounded-xs opacity-60" style={`background:${tokens.accent};`} />
+							</div>
+							<span class="font-mono-code text-[9px]" style={`color:${tokens.muted};`}>
+								1.4k events
+							</span>
+						</div>
+						<div class="space-y-1.5">
+							<div
+								class="flex items-center justify-between px-2 py-1"
+								style={`background:${tokens.surface}; border:1px solid rgba(106,95,193,0.55); border-radius:${tokens.radiusPx}px;`}
+							>
+								<div class="flex min-w-0 items-center gap-1.5">
+									<span class="h-1.5 w-1.5 shrink-0 rounded-full" style="background:#FA7FAA;" />
+									<span class="truncate font-mono-code text-[9px] font-medium">TypeError</span>
+								</div>
+								<span class="font-mono-code text-[9px]" style="color:#FA7FAA;">428</span>
+							</div>
+							<div
+								class="flex items-center justify-between px-2 py-1 opacity-85"
+								style={`background:${tokens.surface}; border:1px solid ${tokens.border}; border-radius:${tokens.radiusPx}px;`}
+							>
+								<div class="flex min-w-0 items-center gap-1.5">
+									<span class="h-1.5 w-1.5 shrink-0 rounded-full" style={`background:${tokens.accent};`} />
+									<span class="truncate font-mono-code text-[9px]">TimeoutError</span>
+								</div>
+								<span class="font-mono-code text-[9px]" style={`color:${tokens.muted};`}>92</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		) : tokens.styleVariant === 'posthog' ? (
+			<div
+				class="flex h-full w-full flex-col text-[10px]"
+				style={`background:${tokens.bg}; color:${tokens.text};`}
+			>
+				<div
+					class="flex h-7 items-center justify-between px-3"
+					style={`border-bottom:1px solid ${tokens.border}; background:#FCFCFA;`}
+				>
+					<div class="flex items-center gap-1.5">
+						<span class="h-2.5 w-2.5 rounded-[3px]" style={`background:${tokens.accent};`} />
+						<span class="font-mono-code text-[10px] font-medium">insights / trends</span>
+					</div>
+					<span
+						class="rounded px-1.5 py-0.5 font-mono-code text-[9px] font-semibold"
+						style={`background:${tokens.accent}; color:${tokens.accentText}; border:1px solid #B17816; box-shadow:0 1px 0 #B17816;`}
+					>
+						New insight
+					</span>
+				</div>
+				<div class="flex flex-1 overflow-hidden">
+					<div
+						class="flex w-11 flex-col gap-2 p-2"
+						style={`border-right:1px solid ${tokens.border}; background:#E5E7E0;`}
+					>
+						<div class="h-1.5 w-6 rounded-full" style={`background:${tokens.text};`} />
+						<div class="h-1.5 w-5 rounded-full opacity-35" style={`background:${tokens.text};`} />
+						<div class="h-1.5 w-6 rounded-full opacity-25" style={`background:${tokens.text};`} />
+						<div class="h-1.5 w-4 rounded-full opacity-25" style={`background:${tokens.text};`} />
+					</div>
+					<div class="flex flex-1 flex-col justify-between gap-2 p-2.5">
+						<div class="grid grid-cols-2 gap-1.5">
+							<div
+								class="flex items-center justify-between px-2 py-1"
+								style={`background:${tokens.surface}; border:1px solid ${tokens.border}; border-radius:${tokens.radiusPx}px;`}
+							>
+								<span class="font-mono-code text-[8px]" style={`color:${tokens.muted};`}>DAU</span>
+								<span class="font-mono-code text-[9px] font-semibold" style="color:#2C8C66;">
+									12.8k
+								</span>
+							</div>
+							<div
+								class="flex items-center justify-between px-2 py-1"
+								style={`background:${tokens.surface}; border:1px solid ${tokens.border}; border-radius:${tokens.radiusPx}px;`}
+							>
+								<span class="font-mono-code text-[8px]" style={`color:${tokens.muted};`}>RET</span>
+								<span class="font-mono-code text-[9px] font-semibold" style="color:#2C84E0;">
+									68.4%
+								</span>
+							</div>
+						</div>
+						<div
+							class="flex flex-1 flex-col justify-between px-2.5 py-1.5"
+							style={`background:${tokens.surface}; border:1px solid ${tokens.border}; border-radius:${tokens.radiusPx}px;`}
+						>
+							<div class="flex items-center justify-between">
+								<span class="font-mono-code text-[8px]" style={`color:${tokens.muted};`}>
+									Pageviews · 14d
+								</span>
+								<div class="flex items-center gap-1">
+									<span class="h-1.5 w-1.5 rounded-full" style="background:#2C84E0;" />
+									<span class="h-1.5 w-1.5 rounded-full" style={`background:${tokens.accent};`} />
+									<span class="h-1.5 w-1.5 rounded-full" style="background:#CD4239;" />
+								</div>
+							</div>
+							<div class="flex items-end gap-1 pt-1">
+								<span class="h-3 w-2 rounded-xs" style="background:#DCEAF6;" />
+								<span class="h-4 w-2 rounded-xs" style="background:#2C84E0; opacity:0.65;" />
+								<span class="h-3.5 w-2 rounded-xs" style="background:#2C84E0; opacity:0.8;" />
+								<span class="h-5 w-2 rounded-xs" style={`background:${tokens.accent};`} />
+								<span class="h-4 w-2 rounded-xs" style="background:#2C84E0; opacity:0.85;" />
+								<span class="h-6 w-2 rounded-xs" style="background:#2C84E0;" />
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
 		) : (
 			<div
 				class="flex h-full w-full flex-col justify-between p-3.5 text-[10px]"
