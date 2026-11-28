@@ -22,52 +22,74 @@ interface Props {
 }
 
 const { styles, resources } = Astro.props;
+
+const themeCommands = [
+	{
+		pref: 'system',
+		label: '跟随系统外观',
+		code: 'SYSTEM',
+		search: 'theme system 跟随系统 自动 主题 外观',
+	},
+	{
+		pref: 'light',
+		label: '切换为浅色模式',
+		code: 'LIGHT',
+		search: 'theme light 浅色 亮色 白色 主题 外观',
+	},
+	{
+		pref: 'dark',
+		label: '切换为深色模式',
+		code: 'DARK',
+		search: 'theme dark 深色 暗色 黑色 主题 外观',
+	},
+] as const;
 ---
 
 <div
 	id="cmdk-backdrop"
-	class="fixed inset-0 z-50 hidden items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-[2px]"
+	class="fixed inset-0 z-50 hidden items-start justify-center bg-black/50 px-4 pt-[12vh] backdrop-blur-[2px]"
 	role="dialog"
 	aria-modal="true"
 	aria-label="全局快捷命令面板"
 >
 	<div
 		id="cmdk-dialog"
-		class="w-full max-w-xl overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl"
+		class="w-full max-w-xl overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)]"
+		style="box-shadow: var(--shadow-dialog);"
 	>
 		<!-- Search Input Row -->
-		<div class="flex items-center gap-2.5 border-b border-[var(--border-default)] px-3.5 py-2.5">
+		<div class="flex items-center gap-2.5 border-b border-[var(--border-default)] px-4 py-3">
 			<svg
 				class="h-4 w-4 shrink-0 text-[var(--fg-muted)]"
 				viewBox="0 0 24 24"
 				fill="none"
 				stroke="currentColor"
-				stroke-width="2"
+				stroke-width="1.8"
 			>
-				<circle cx="11" cy="11" r="8"></circle>
-				<path d="m21 21-4.3-4.3"></path>
+				<circle cx="11" cy="11" r="7.5"></circle>
+				<path d="m20 20-3.8-3.8" stroke-linecap="round"></path>
 			</svg>
 			<input
 				id="cmdk-input"
 				type="text"
 				autocomplete="off"
-				placeholder="搜索设计风格、标签、参考资源…"
+				placeholder="搜索设计风格、参考资源或切换主题…"
 				class="w-full bg-transparent text-sm text-[var(--fg-primary)] placeholder:text-[var(--fg-faint)] focus:outline-none"
 			/>
 			<button
 				type="button"
 				id="cmdk-close"
-				class="studio-kbd cursor-pointer hover:text-[var(--fg-primary)]"
+				class="geist-kbd cursor-pointer transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg-primary)]"
 			>
 				ESC
 			</button>
 		</div>
 
 		<!-- Results List -->
-		<div id="cmdk-results" class="max-h-[360px] overflow-y-auto p-2">
+		<div id="cmdk-results" class="max-h-[400px] overflow-y-auto p-2">
 			<div id="cmdk-styles-group">
 				<div
-					class="px-2 py-1.5 font-mono-code text-[11px] uppercase tracking-wider text-[var(--fg-muted)]"
+					class="px-2.5 py-1.5 font-mono-code text-[11px] uppercase tracking-wider text-[var(--fg-faint)]"
 				>
 					设计风格
 				</div>
@@ -75,7 +97,7 @@ const { styles, resources } = Astro.props;
 					{
 						styles.map((item) => (
 							<div
-								class="cmdk-item group flex items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left transition-colors hover:bg-[var(--bg-surface-200)] data-[selected=true]:bg-[var(--bg-surface-200)]"
+								class="cmdk-item group flex items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left transition-colors hover:bg-[var(--bg-subtle)] data-[selected=true]:bg-[var(--bg-subtle)]"
 								data-cmdk-item
 								data-cmdk-group="styles"
 								data-href={`/styles/${item.slug}`}
@@ -86,16 +108,16 @@ const { styles, resources } = Astro.props;
 									class="flex min-w-0 flex-1 items-center gap-2.5"
 								>
 									<span
-										class="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-white/15"
+										class="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-black/15 dark:ring-white/20"
 										style={`background-color:${item.accent};`}
 									/>
 									<div class="min-w-0 flex-1">
 										<div class="flex items-center gap-2">
-											<span class="truncate text-sm font-medium text-[var(--fg-primary)]">
+											<span class="truncate text-[13px] font-medium text-[var(--fg-primary)]">
 												{item.title}
 											</span>
 											{item.tags[0] && (
-												<span class="rounded border border-[var(--border-default)] px-1.5 py-0.5 text-[10px] text-[var(--fg-muted)]">
+												<span class="rounded border border-[var(--border-default)] bg-[var(--bg-canvas)] px-1.5 py-0.5 font-mono-code text-[10px] text-[var(--fg-muted)]">
 													{item.tags[0]}
 												</span>
 											)}
@@ -105,11 +127,11 @@ const { styles, resources } = Astro.props;
 								</a>
 								<button
 									type="button"
-									class="studio-btn-secondary shrink-0 px-2 py-1 text-[11px]"
+									class="geist-btn-secondary shrink-0 px-2 py-1 text-[11px]"
 									data-copy-text={item.prompt}
 									data-copy-toast={`已复制「${item.title}」AI 提示词`}
 								>
-									复制提示词
+									<span data-copy-label>复制提示词</span>
 								</button>
 							</div>
 						))
@@ -119,7 +141,7 @@ const { styles, resources } = Astro.props;
 
 			<div id="cmdk-resources-group" class="mt-2">
 				<div
-					class="px-2 py-1.5 font-mono-code text-[11px] uppercase tracking-wider text-[var(--fg-muted)]"
+					class="px-2.5 py-1.5 font-mono-code text-[11px] uppercase tracking-wider text-[var(--fg-faint)]"
 				>
 					参考资源 / 合集
 				</div>
@@ -127,7 +149,7 @@ const { styles, resources } = Astro.props;
 					{
 						resources.map((res) => (
 							<div
-								class="cmdk-item group flex items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left transition-colors hover:bg-[var(--bg-surface-200)] data-[selected=true]:bg-[var(--bg-surface-200)]"
+								class="cmdk-item group flex items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left transition-colors hover:bg-[var(--bg-subtle)] data-[selected=true]:bg-[var(--bg-subtle)]"
 								data-cmdk-item
 								data-cmdk-group="resources"
 								data-href={res.url}
@@ -140,15 +162,15 @@ const { styles, resources } = Astro.props;
 									rel="noopener noreferrer"
 									class="flex min-w-0 flex-1 items-center gap-2.5"
 								>
-									<span class="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[var(--border-default)] bg-[var(--bg-surface-200)] font-mono-code text-[10px] text-[var(--fg-muted)]">
+									<span class="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[var(--border-default)] bg-[var(--bg-canvas)] font-mono-code text-[10px] text-[var(--fg-muted)]">
 										↗
 									</span>
 									<div class="min-w-0 flex-1">
 										<div class="flex items-center gap-2">
-											<span class="truncate text-sm font-medium text-[var(--fg-primary)]">
+											<span class="truncate text-[13px] font-medium text-[var(--fg-primary)]">
 												{res.title}
 											</span>
-											<span class="rounded border border-[var(--border-default)] px-1.5 py-0.5 font-mono-code text-[10px] text-[var(--fg-muted)]">
+											<span class="rounded border border-[var(--border-default)] bg-[var(--bg-canvas)] px-1.5 py-0.5 font-mono-code text-[10px] text-[var(--fg-muted)]">
 												{res.category}
 											</span>
 										</div>
@@ -157,13 +179,57 @@ const { styles, resources } = Astro.props;
 								</a>
 								<button
 									type="button"
-									class="studio-btn-secondary shrink-0 px-2 py-1 text-[11px]"
+									class="geist-btn-secondary shrink-0 px-2 py-1 text-[11px]"
 									data-copy-text={res.url}
 									data-copy-toast={`已复制「${res.title}」链接`}
 								>
-									复制链接
+									<span data-copy-label>复制链接</span>
 								</button>
 							</div>
+						))
+					}
+				</div>
+			</div>
+
+			<div id="cmdk-theme-group" class="mt-2">
+				<div
+					class="px-2.5 py-1.5 font-mono-code text-[11px] uppercase tracking-wider text-[var(--fg-faint)]"
+				>
+					主题外观
+				</div>
+				<div class="space-y-0.5">
+					{
+						themeCommands.map((cmd) => (
+							<button
+								type="button"
+								class="cmdk-item flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left transition-colors hover:bg-[var(--bg-subtle)] data-[selected=true]:bg-[var(--bg-subtle)]"
+								data-cmdk-item
+								data-cmdk-group="theme"
+								data-theme-cmd={cmd.pref}
+								data-search={cmd.search}
+							>
+								<span class="flex items-center gap-2.5 text-[13px] text-[var(--fg-primary)]">
+									<span class="flex h-5 w-5 items-center justify-center rounded border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--fg-muted)]">
+										{cmd.pref === 'system' ? (
+											<svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+												<rect x="3" y="4" width="18" height="12" rx="2"></rect>
+												<path d="M8 20h8M12 16v4" stroke-linecap="round"></path>
+											</svg>
+										) : cmd.pref === 'light' ? (
+											<svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+												<circle cx="12" cy="12" r="4"></circle>
+												<path d="M12 2.5v2m0 15v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2.5 12h2m15 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round"></path>
+											</svg>
+										) : (
+											<svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+												<path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z" stroke-linejoin="round"></path>
+											</svg>
+										)}
+									</span>
+									<span>{cmd.label}</span>
+								</span>
+								<span class="font-mono-code text-[10px] text-[var(--fg-faint)]">{cmd.code}</span>
+							</button>
 						))
 					}
 				</div>
@@ -173,19 +239,19 @@ const { styles, resources } = Astro.props;
 				id="cmdk-empty"
 				class="hidden py-10 text-center text-xs text-[var(--fg-muted)]"
 			>
-				没有找到匹配的设计风格或资源
+				没有找到匹配的设计风格、资源或命令
 			</div>
 		</div>
 
 		<!-- Footer Hints -->
 		<div
-			class="flex items-center justify-between border-t border-[var(--border-default)] bg-[var(--bg-sidebar)] px-3.5 py-2 text-[11px] text-[var(--fg-muted)]"
+			class="flex items-center justify-between border-t border-[var(--border-default)] bg-[var(--bg-canvas)] px-4 py-2 text-[11px] text-[var(--fg-muted)]"
 		>
 			<div class="flex items-center gap-3">
-				<span class="flex items-center gap-1"><kbd class="studio-kbd">↑↓</kbd> 选择</span>
-				<span class="flex items-center gap-1"><kbd class="studio-kbd">↵</kbd> 打开</span>
+				<span class="flex items-center gap-1"><kbd class="geist-kbd">↑↓</kbd> 选择</span>
+				<span class="flex items-center gap-1"><kbd class="geist-kbd">↵</kbd> 执行</span>
 			</div>
-			<span class="font-mono-code text-[10px]">Bingwu Design Studio</span>
+			<span class="font-mono-code text-[10px] text-[var(--fg-faint)]">BINGWU DESIGN</span>
 		</div>
 	</div>
 </div>
@@ -198,6 +264,7 @@ const { styles, resources } = Astro.props;
 	const emptyState = document.getElementById('cmdk-empty');
 	const stylesGroup = document.getElementById('cmdk-styles-group');
 	const resourcesGroup = document.getElementById('cmdk-resources-group');
+	const themeGroup = document.getElementById('cmdk-theme-group');
 	const allItems = Array.from(document.querySelectorAll<HTMLElement>('[data-cmdk-item]'));
 
 	let selectedIndex = 0;
@@ -223,6 +290,7 @@ const { styles, resources } = Astro.props;
 		const q = query.trim().toLowerCase();
 		let stylesVisible = 0;
 		let resourcesVisible = 0;
+		let themeVisible = 0;
 
 		allItems.forEach((el) => {
 			const haystack = el.dataset.search || '';
@@ -231,12 +299,14 @@ const { styles, resources } = Astro.props;
 			if (match) {
 				if (el.dataset.cmdkGroup === 'styles') stylesVisible++;
 				if (el.dataset.cmdkGroup === 'resources') resourcesVisible++;
+				if (el.dataset.cmdkGroup === 'theme') themeVisible++;
 			}
 		});
 
 		stylesGroup?.classList.toggle('hidden', stylesVisible === 0);
 		resourcesGroup?.classList.toggle('hidden', resourcesVisible === 0);
-		emptyState?.classList.toggle('hidden', stylesVisible + resourcesVisible > 0);
+		themeGroup?.classList.toggle('hidden', themeVisible === 0);
+		emptyState?.classList.toggle('hidden', stylesVisible + resourcesVisible + themeVisible > 0);
 		updateSelection(0);
 	}
 
@@ -255,8 +325,32 @@ const { styles, resources } = Astro.props;
 		backdrop.classList.remove('flex');
 	}
 
+	function runItem(el: HTMLElement) {
+		const themeCmd = el.dataset.themeCmd;
+		if (themeCmd) {
+			document.dispatchEvent(
+				new CustomEvent('bingwu:set-theme', { detail: { pref: themeCmd, notify: true } }),
+			);
+			closeCmdk();
+			return;
+		}
+		const href = el.dataset.href;
+		const isExternal = el.dataset.external === 'true';
+		if (href) {
+			if (isExternal) window.open(href, '_blank', 'noopener,noreferrer');
+			else window.location.href = href;
+			closeCmdk();
+		}
+	}
+
 	document.querySelectorAll('[data-open-cmdk]').forEach((btn) => {
 		btn.addEventListener('click', openCmdk);
+	});
+
+	allItems.forEach((el) => {
+		if (el.dataset.themeCmd) {
+			el.addEventListener('click', () => runItem(el));
+		}
 	});
 
 	closeBtn?.addEventListener('click', closeCmdk);
@@ -292,12 +386,7 @@ const { styles, resources } = Astro.props;
 			const active = visible[selectedIndex];
 			if (!active) return;
 			e.preventDefault();
-			const href = active.dataset.href;
-			const isExternal = active.dataset.external === 'true';
-			if (href) {
-				if (isExternal) window.open(href, '_blank', 'noopener,noreferrer');
-				else window.location.href = href;
-			}
+			runItem(active);
 		}
 	});
 

@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import DashboardLayout from '../layouts/DashboardLayout.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
 import StyleMiniPreview from '../components/StyleMiniPreview.astro';
 import { buildStylePrompt, LINK_TYPE_LABELS } from '../lib/prompt';
 
@@ -24,38 +24,61 @@ const enrichedStyles = styles.map((entry) => ({
 }));
 ---
 
-<DashboardLayout
-	title="设计风格库"
-	activeNav="styles"
-	breadcrumbs={[{ label: '设计风格库' }]}
->
-	<!-- Compact Studio Page Header -->
-	<section class="flex flex-col gap-3 border-b border-[var(--border-default)] pb-5 sm:flex-row sm:items-end sm:justify-between">
-		<div class="space-y-1">
-			<div class="flex items-center gap-2.5">
-				<h1 class="text-xl font-semibold tracking-tight text-[var(--fg-primary)]">设计风格库</h1>
-				<span
-					class="rounded border border-[var(--border-default)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono-code text-[11px] text-[var(--fg-muted)]"
-				>
-					{styles.length} STYLES
-				</span>
-			</div>
-			<p class="text-xs leading-relaxed text-[var(--fg-muted)] sm:text-[13px]">
-				整理常用知名 App 与开发者平台的 UI / 交互设计风格，一键复制结构化提示词给 AI 参考。
-			</p>
-		</div>
+<SiteLayout title="设计风格库" activeNav="styles">
+	<!-- Architectural Framed Hero Band -->
+	<section
+		class="geist-grid-pattern relative border-b border-[var(--border-default)] bg-[var(--bg-surface)] px-5 py-8 sm:px-6 sm:py-10"
+	>
+		<span class="geist-crosshair-tl hidden sm:block" aria-hidden="true"></span>
+		<span class="geist-crosshair-tr hidden sm:block" aria-hidden="true"></span>
+		<span class="geist-crosshair-bl hidden sm:block" aria-hidden="true"></span>
+		<span class="geist-crosshair-br hidden sm:block" aria-hidden="true"></span>
 
-		<div class="flex items-center gap-2">
-			<a href="/resources" class="studio-btn-secondary px-2.5 py-1.5 text-xs">
-				<span>参考资源</span>
-				<span class="font-mono-code text-[11px] text-[var(--fg-muted)]">{resources.length}</span>
-			</a>
+		<div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+			<div class="max-w-2xl space-y-2.5">
+				<div class="flex flex-wrap items-center gap-2">
+					<span class="font-mono-code text-[11px] uppercase tracking-[0.08em] text-[var(--fg-muted)]">
+						DESIGN DIRECTORY · AI PROMPTS
+					</span>
+					<span class="text-[var(--border-strong)]">/</span>
+					<span class="font-mono-code text-[11px] text-[var(--fg-faint)]">
+						{styles.length} STYLES
+					</span>
+				</div>
+				<h1
+					class="text-3xl font-semibold leading-[1.1] tracking-[-0.04em] text-[var(--fg-primary)] sm:text-[40px]"
+				>
+					设计风格库
+				</h1>
+				<p class="text-sm leading-relaxed text-[var(--fg-secondary)]">
+					整理常用知名 App 与开发者平台的 UI / 交互设计语言，一键复制结构化提示词给 AI 参考。
+				</p>
+			</div>
+
+			<div class="flex flex-wrap items-center gap-2.5">
+				<button
+					type="button"
+					data-open-cmdk
+					class="geist-btn-primary h-9 px-3.5 text-xs"
+				>
+					<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+						<circle cx="11" cy="11" r="7.5"></circle>
+						<path d="m20 20-3.8-3.8" stroke-linecap="round"></path>
+					</svg>
+					<span>快速检索</span>
+					<span class="font-mono-code text-[10px] opacity-70">⌘K</span>
+				</button>
+				<a href="/resources" class="geist-btn-secondary h-9 px-3.5 text-xs">
+					<span>参考资源</span>
+					<span class="font-mono-code text-[11px] text-[var(--fg-muted)]">{resources.length}</span>
+				</a>
+			</div>
 		</div>
 	</section>
 
-	<!-- Supabase Studio Filter Bar -->
-	<section class="mt-4 space-y-3">
-		<div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+	<!-- Hairline Filter & View Toolbar -->
+	<section class="border-b border-[var(--border-default)] bg-[var(--bg-canvas)] px-5 py-3.5 sm:px-6">
+		<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 			<!-- Search Input -->
 			<div class="relative w-full sm:max-w-sm">
 				<svg
@@ -63,27 +86,27 @@ const enrichedStyles = styles.map((entry) => ({
 					viewBox="0 0 24 24"
 					fill="none"
 					stroke="currentColor"
-					stroke-width="2"
+					stroke-width="1.8"
 				>
-					<circle cx="11" cy="11" r="8"></circle>
-					<path d="m21 21-4.3-4.3"></path>
+					<circle cx="11" cy="11" r="7.5"></circle>
+					<path d="m20 20-3.8-3.8" stroke-linecap="round"></path>
 				</svg>
 				<input
 					id="style-search-input"
 					type="text"
 					autocomplete="off"
-					placeholder="筛选风格名称、特点或标签…"
-					class="studio-input w-full py-1.5 pr-10 pl-8 text-xs"
+					placeholder="筛选风格名称、调性或标签…"
+					class="geist-input h-8 w-full pr-9 pl-8 text-xs"
 				/>
 				<kbd
-					class="studio-kbd pointer-events-none absolute top-1/2 right-2 -translate-y-1/2"
+					class="geist-kbd pointer-events-none absolute top-1/2 right-2 -translate-y-1/2"
 					title="按 / 快速聚焦"
 				>
 					/
 				</kbd>
 			</div>
 
-			<!-- Right Toolbar: Result Count + View Mode Switcher -->
+			<!-- Result Count + View Mode Switcher -->
 			<div class="flex items-center justify-between gap-3 sm:justify-end">
 				<span class="font-mono-code text-[11px] text-[var(--fg-muted)]">
 					显示 <strong id="visible-count" class="text-[var(--fg-primary)]">{styles.length}</strong> /{' '}
@@ -99,38 +122,38 @@ const enrichedStyles = styles.map((entry) => ({
 						type="button"
 						data-view-btn="grid"
 						data-active="true"
-						class="inline-flex cursor-pointer items-center gap-1.5 rounded px-2 py-1 text-xs text-[var(--fg-muted)] transition-colors data-[active=true]:bg-[var(--bg-surface-200)] data-[active=true]:text-[var(--fg-primary)]"
+						class="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[5px] px-2.5 text-xs text-[var(--fg-muted)] transition-colors data-[active=true]:bg-[var(--bg-subtle)] data-[active=true]:font-medium data-[active=true]:text-[var(--fg-primary)]"
 					>
-						<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+						<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
 							<rect x="3" y="3" width="7" height="7" rx="1"></rect>
 							<rect x="14" y="3" width="7" height="7" rx="1"></rect>
 							<rect x="3" y="14" width="7" height="7" rx="1"></rect>
 							<rect x="14" y="14" width="7" height="7" rx="1"></rect>
 						</svg>
-						卡片
+						<span>卡片</span>
 					</button>
 					<button
 						type="button"
 						data-view-btn="table"
 						data-active="false"
-						class="inline-flex cursor-pointer items-center gap-1.5 rounded px-2 py-1 text-xs text-[var(--fg-muted)] transition-colors data-[active=true]:bg-[var(--bg-surface-200)] data-[active=true]:text-[var(--fg-primary)]"
+						class="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-[5px] px-2.5 text-xs text-[var(--fg-muted)] transition-colors data-[active=true]:bg-[var(--bg-subtle)] data-[active=true]:font-medium data-[active=true]:text-[var(--fg-primary)]"
 					>
-						<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-							<path d="M3 6h18M3 12h18M3 18h18"></path>
+						<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+							<path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"></path>
 						</svg>
-						表格
+						<span>表格</span>
 					</button>
 				</div>
 			</div>
 		</div>
 
 		<!-- Tag Filter Pills -->
-		<div class="flex flex-wrap items-center gap-1.5">
+		<div class="mt-3 flex flex-wrap items-center gap-1.5">
 			<button
 				type="button"
 				data-tag-filter="__all__"
 				data-active="true"
-				class="studio-pill px-2.5 py-1 text-[11px]"
+				class="geist-pill px-2.5 py-1 text-[11px]"
 			>
 				全部
 			</button>
@@ -140,7 +163,7 @@ const enrichedStyles = styles.map((entry) => ({
 						type="button"
 						data-tag-filter={tag}
 						data-active="false"
-						class="studio-pill px-2.5 py-1 text-[11px]"
+						class="geist-pill px-2.5 py-1 text-[11px]"
 					>
 						{tag}
 					</button>
@@ -149,149 +172,155 @@ const enrichedStyles = styles.map((entry) => ({
 		</div>
 	</section>
 
-	<!-- Grid View (Default) -->
-	<section id="styles-grid-view" class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
-		{
-			enrichedStyles.map(({ entry, prompt, searchBlob }) => {
-				const s = entry.data;
-				const hasDesignMd = s.links.some((l) => l.type === 'design-md');
-				return (
-					<article
-						class="studio-card flex flex-col overflow-hidden"
-						data-style-card
-						data-search={searchBlob}
-						data-tags={s.tags.join('|')}
-					>
-						<!-- Visual Mini Preview -->
-						<a
-							href={`/styles/${entry.id}`}
-							class="group relative block border-b border-[var(--border-default)]"
-							aria-label={`查看 ${s.title} 设计风格详情`}
+	<!-- Seamless 1px Hairline Grid View (3-Column Desktop) -->
+	<section id="styles-grid-view" class="flex-1 overflow-hidden">
+		<div class="-mr-px -mb-px grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+			{
+				enrichedStyles.map(({ entry, prompt, searchBlob }) => {
+					const s = entry.data;
+					const hasDesignMd = s.links.some((l) => l.type === 'design-md');
+					return (
+						<article
+							class="group flex flex-col border-r border-b border-[var(--border-default)] bg-[var(--bg-surface)] transition-colors hover:bg-[var(--bg-canvas)]/60"
+							data-style-card
+							data-search={searchBlob}
+							data-tags={s.tags.join('|')}
 						>
-							<StyleMiniPreview style={s} size="card" />
-						</a>
-
-						<!-- Card Body -->
-						<div class="flex flex-1 flex-col gap-3 p-4">
-							<div class="space-y-1">
+							<!-- Framed Visual Mini Preview -->
+							<div class="p-5 pb-0 sm:p-6 sm:pb-0">
 								<a
 									href={`/styles/${entry.id}`}
-									class="inline-flex items-center gap-2 text-[15px] font-semibold tracking-tight text-[var(--fg-primary)] transition-colors hover:text-[var(--brand-text)]"
+									class="block overflow-hidden rounded-md border border-[var(--border-default)] transition-colors group-hover:border-[var(--border-strong)]"
+									aria-label={`查看 ${s.title} 设计风格详情`}
 								>
-									<span
-										class="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-white/15"
-										style={`background-color:${s.tokens.accent};`}
-									/>
-									{s.title}
+									<StyleMiniPreview style={s} size="card" />
 								</a>
-								<p class="text-xs leading-relaxed text-[var(--fg-muted)]">{s.tagline}</p>
 							</div>
 
-							<!-- Clickable Swatches Strip -->
-							<div class="flex items-center justify-between gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 px-2.5 py-1.5">
-								<div class="flex items-center gap-1.5">
-									{s.swatches.slice(0, 6).map((swatch) => (
-										<button
-											type="button"
-											title={`点击复制 ${swatch.name} (${swatch.hex})`}
-											data-copy-text={swatch.hex}
-											data-copy-toast={`已复制色值 ${swatch.hex}`}
-											class="h-4 w-4 cursor-pointer rounded-[4px] border border-white/15 transition-transform hover:scale-110"
-											style={`background-color:${swatch.hex};`}
-											aria-label={`复制色值 ${swatch.hex}`}
-										/>
+							<!-- Card Body -->
+							<div class="flex flex-1 flex-col gap-3.5 p-5 sm:p-6">
+								<div class="space-y-1.5">
+									<div class="flex items-center justify-between gap-2">
+										<a
+											href={`/styles/${entry.id}`}
+											class="inline-flex min-w-0 items-center gap-2 text-base font-semibold tracking-[-0.025em] text-[var(--fg-primary)] transition-colors hover:text-[var(--accent)]"
+										>
+											<span
+												class="h-2.5 w-2.5 shrink-0 rounded-full border border-black/15 dark:border-white/25"
+												style={`background-color:${s.tokens.accent};`}
+											/>
+											<span class="truncate">{s.title}</span>
+										</a>
+										{hasDesignMd && (
+											<span class="shrink-0 rounded border border-[var(--border-default)] bg-[var(--bg-canvas)] px-1.5 py-0.5 font-mono-code text-[10px] text-[var(--fg-muted)]">
+												DESIGN.md
+											</span>
+										)}
+									</div>
+									<p class="text-xs leading-relaxed text-[var(--fg-muted)]">{s.tagline}</p>
+								</div>
+
+								<!-- Clickable Swatches Strip -->
+								<div class="flex items-center justify-between gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-2.5 py-1.5">
+									<div class="flex items-center gap-1.5">
+										{s.swatches.slice(0, 6).map((swatch) => (
+											<button
+												type="button"
+												title={`点击复制 ${swatch.name} (${swatch.hex})`}
+												data-copy-text={swatch.hex}
+												data-copy-toast={`已复制色值 ${swatch.hex}`}
+												class="h-4 w-4 cursor-pointer rounded-[4px] border border-black/15 transition-transform hover:scale-110 dark:border-white/20"
+												style={`background-color:${swatch.hex};`}
+												aria-label={`复制色值 ${swatch.hex}`}
+											/>
+										))}
+									</div>
+									<span class="font-mono-code text-[10px] text-[var(--fg-faint)]">
+										{s.tokens.accent.toUpperCase()}
+									</span>
+								</div>
+
+								<!-- Tags -->
+								<div class="mt-auto flex flex-wrap gap-1.5">
+									{s.tags.slice(0, 3).map((tag) => (
+										<span class="rounded border border-[var(--border-default)] bg-[var(--bg-canvas)] px-2 py-0.5 text-[11px] text-[var(--fg-secondary)]">
+											{tag}
+										</span>
 									))}
 								</div>
-								<span class="font-mono-code text-[10px] text-[var(--fg-faint)]">
-									{s.tokens.accent.toUpperCase()}
+							</div>
+
+							<!-- Card Footer Action Bar -->
+							<div class="flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] px-5 py-3.5 sm:px-6">
+								<span class="font-mono-code text-[11px] text-[var(--fg-muted)]">
+									{s.links.length} 参考源
 								</span>
-							</div>
 
-							<!-- Tags (1–3 concise product-scenario pills) -->
-							<div class="flex flex-wrap gap-1.5">
-								{s.tags.slice(0, 3).map((tag) => (
-									<span class="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface-200)]/60 px-1.5 py-0.5 text-[11px] text-[var(--fg-secondary)]">
-										{tag}
-									</span>
-								))}
-							</div>
-						</div>
-
-						<!-- Card Footer Action Bar -->
-						<div class="flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-sidebar)]/60 px-4 py-2.5">
-							<div class="flex items-center gap-2 text-[11px] text-[var(--fg-muted)]">
-								<span class="font-mono-code">{s.links.length} 参考源</span>
-								{hasDesignMd && (
-									<span class="rounded border border-[var(--brand-border)] bg-[var(--brand-surface)] px-1.5 py-0.5 font-mono-code text-[10px] text-[var(--brand-text)]">
-										DESIGN.md
-									</span>
-								)}
-							</div>
-
-							<div class="flex items-center gap-2">
-								<a
-									href={`/styles/${entry.id}`}
-									class="studio-btn-secondary px-2.5 py-1 text-xs"
-								>
-									详情
-								</a>
-								<button
-									type="button"
-									class="studio-btn-primary px-2.5 py-1 text-xs"
-									data-copy-text={prompt}
-									data-copy-toast={`已复制「${s.title}」AI 提示词`}
-								>
-									<svg
-										class="h-3.5 w-3.5"
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="2"
+								<div class="flex items-center gap-2">
+									<a
+										href={`/styles/${entry.id}`}
+										class="geist-btn-secondary h-7 px-2.5 text-xs"
 									>
-										<rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-										<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-									</svg>
-									<span data-copy-label>复制提示词</span>
-								</button>
+										详情
+									</a>
+									<button
+										type="button"
+										class="geist-btn-primary h-7 px-2.5 text-xs"
+										data-copy-text={prompt}
+										data-copy-toast={`已复制「${s.title}」AI 提示词`}
+									>
+										<svg
+											class="h-3 w-3"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+										>
+											<rect width="13" height="13" x="9" y="9" rx="2"></rect>
+											<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+										</svg>
+										<span data-copy-label>复制提示词</span>
+									</button>
+								</div>
 							</div>
-						</div>
-					</article>
-				);
-			})
-		}
+						</article>
+					);
+				})
+			}
+		</div>
 	</section>
 
-	<!-- Compact Table View (Supabase Table Editor style) -->
-	<section id="styles-table-view" class="studio-panel mt-5 hidden overflow-hidden">
+	<!-- Geist Hairline Table View -->
+	<section id="styles-table-view" class="hidden flex-1 bg-[var(--bg-surface)]">
 		<div class="overflow-x-auto">
 			<table class="w-full border-collapse text-left text-xs">
 				<thead>
-					<tr class="border-b border-[var(--border-default)] bg-[var(--bg-sidebar)] font-mono-code text-[11px] text-[var(--fg-muted)]">
-						<th class="px-4 py-2.5 font-medium">设计风格</th>
-						<th class="px-4 py-2.5 font-medium">色板</th>
-						<th class="px-4 py-2.5 font-medium">参考资料</th>
-						<th class="px-4 py-2.5 text-right font-medium">操作</th>
+					<tr class="border-b border-[var(--border-default)] bg-[var(--bg-canvas)] font-mono-code text-[11px] uppercase tracking-wider text-[var(--fg-muted)]">
+						<th class="px-5 py-3 font-medium sm:px-6">设计风格</th>
+						<th class="px-4 py-3 font-medium">色板</th>
+						<th class="px-4 py-3 font-medium">参考资料</th>
+						<th class="px-5 py-3 text-right font-medium sm:px-6">操作</th>
 					</tr>
 				</thead>
-				<tbody class="divide-y divide-[var(--border-subtle)]">
+				<tbody class="divide-y divide-[var(--border-default)]">
 					{
 						enrichedStyles.map(({ entry, prompt, searchBlob }) => {
 							const s = entry.data;
 							return (
 								<tr
-									class="transition-colors hover:bg-[var(--bg-surface-200)]/60"
+									class="transition-colors hover:bg-[var(--bg-canvas)]/70"
 									data-style-row
 									data-search={searchBlob}
 									data-tags={s.tags.join('|')}
 								>
-									<td class="px-4 py-3">
-										<a href={`/styles/${entry.id}`} class="group block max-w-xs">
+									<td class="px-5 py-3.5 sm:px-6">
+										<a href={`/styles/${entry.id}`} class="group block max-w-sm">
 											<div class="flex items-center gap-2">
 												<span
-													class="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-white/15"
+													class="h-2.5 w-2.5 shrink-0 rounded-full border border-black/15 dark:border-white/25"
 													style={`background-color:${s.tokens.accent};`}
 												/>
-												<span class="font-semibold text-[var(--fg-primary)] group-hover:text-[var(--brand-text)]">
+												<span class="font-semibold tracking-[-0.015em] text-[var(--fg-primary)] transition-colors group-hover:text-[var(--accent)]">
 													{s.title}
 												</span>
 											</div>
@@ -300,47 +329,41 @@ const enrichedStyles = styles.map((entry) => ({
 											</p>
 										</a>
 									</td>
-									<td class="px-4 py-3">
-										<div class="flex items-center gap-1">
+									<td class="px-4 py-3.5">
+										<div class="flex items-center gap-1.5">
 											{s.swatches.slice(0, 5).map((swatch) => (
 												<button
 													type="button"
 													title={`点击复制 ${swatch.hex}`}
 													data-copy-text={swatch.hex}
 													data-copy-toast={`已复制色值 ${swatch.hex}`}
-													class="h-4 w-4 cursor-pointer rounded-[3px] border border-white/15 transition-transform hover:scale-110"
+													class="h-4 w-4 cursor-pointer rounded-[3px] border border-black/15 transition-transform hover:scale-110 dark:border-white/20"
 													style={`background-color:${swatch.hex};`}
 													aria-label={`复制 ${swatch.hex}`}
 												/>
 											))}
 										</div>
 									</td>
-									<td class="px-4 py-3">
+									<td class="px-4 py-3.5">
 										<div class="flex flex-wrap gap-1">
 											{s.links.map((link) => (
-												<span
-													class={`rounded border px-1.5 py-0.5 font-mono-code text-[10px] ${
-														link.type === 'design-md'
-															? 'border-[var(--brand-border)] bg-[var(--brand-surface)] text-[var(--brand-text)]'
-															: 'border-[var(--border-default)] bg-[var(--bg-surface-200)] text-[var(--fg-muted)]'
-													}`}
-												>
+												<span class="rounded border border-[var(--border-default)] bg-[var(--bg-canvas)] px-1.5 py-0.5 font-mono-code text-[10px] text-[var(--fg-secondary)]">
 													{LINK_TYPE_LABELS[link.type]}
 												</span>
 											))}
 										</div>
 									</td>
-									<td class="px-4 py-3 text-right">
+									<td class="px-5 py-3.5 text-right sm:px-6">
 										<div class="inline-flex items-center gap-1.5">
 											<a
 												href={`/styles/${entry.id}`}
-												class="studio-btn-secondary px-2 py-1 text-[11px]"
+												class="geist-btn-secondary h-7 px-2.5 text-[11px]"
 											>
 												详情
 											</a>
 											<button
 												type="button"
-												class="studio-btn-primary px-2.5 py-1 text-[11px]"
+												class="geist-btn-primary h-7 px-2.5 text-[11px]"
 												data-copy-text={prompt}
 												data-copy-toast={`已复制「${s.title}」AI 提示词`}
 											>
@@ -360,15 +383,15 @@ const enrichedStyles = styles.map((entry) => ({
 	<!-- Empty Filter State -->
 	<div
 		id="styles-empty-state"
-		class="studio-panel mt-5 hidden flex-col items-center justify-center gap-2 py-14 text-center"
+		class="hidden flex-1 flex-col items-center justify-center gap-2 bg-[var(--bg-surface)] px-6 py-20 text-center"
 	>
 		<p class="text-sm font-medium text-[var(--fg-primary)]">没有找到匹配的设计风格</p>
 		<p class="text-xs text-[var(--fg-muted)]">尝试更换搜索关键词或切换筛选标签</p>
-		<button type="button" id="reset-filters-btn" class="studio-btn-secondary mt-2 px-3 py-1.5 text-xs">
+		<button type="button" id="reset-filters-btn" class="geist-btn-secondary mt-2 h-8 px-3 text-xs">
 			重置筛选条件
 		</button>
 	</div>
-</DashboardLayout>
+</SiteLayout>
 
 <script>
 	const searchInput = document.getElementById('style-search-input') as HTMLInputElement | null;
@@ -441,7 +464,6 @@ const enrichedStyles = styles.map((entry) => ({
 		}
 	}
 
-	// Restore saved view mode
 	try {
 		const savedView = localStorage.getItem('bingwu-view-mode');
 		if (savedView === 'table' || savedView === 'grid') {
@@ -478,7 +500,6 @@ const enrichedStyles = styles.map((entry) => ({
 		applyFilters();
 	});
 
-	// Keyboard `/` to focus search input & Escape to clear
 	document.addEventListener('keydown', (e) => {
 		const cmdkOpen = !document.getElementById('cmdk-backdrop')?.classList.contains('hidden');
 		if (cmdkOpen) return;

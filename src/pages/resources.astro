@@ -1,58 +1,75 @@
 ---
 import { getCollection } from 'astro:content';
-import DashboardLayout from '../layouts/DashboardLayout.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
 
 const resources = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order);
 const categories = Array.from(new Set(resources.map((r) => r.data.category)));
 ---
 
-<DashboardLayout
+<SiteLayout
 	title="参考资源 / 合集"
 	activeNav="resources"
 	breadcrumbs={[{ label: '参考资源' }]}
 >
-	<!-- Studio Page Header -->
-	<section class="flex flex-col gap-3 border-b border-[var(--border-default)] pb-5 sm:flex-row sm:items-end sm:justify-between">
-		<div class="space-y-1">
-			<div class="flex items-center gap-2.5">
-				<h1 class="text-xl font-semibold tracking-tight text-[var(--fg-primary)]">参考资源 / 合集</h1>
-				<span
-					class="rounded border border-[var(--border-default)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono-code text-[11px] text-[var(--fg-muted)]"
-				>
-					{resources.length} RESOURCES
-				</span>
-			</div>
-			<p class="text-xs leading-relaxed text-[var(--fg-muted)] sm:text-[13px]">
-				收录 DESIGN.md 索引仓库、设计系统导航与灵感合集，便于持续扩充你的风格收藏库。
-			</p>
-		</div>
+	<!-- Architectural Framed Header -->
+	<section
+		class="geist-grid-pattern relative border-b border-[var(--border-default)] bg-[var(--bg-surface)] px-5 py-8 sm:px-6 sm:py-10"
+	>
+		<span class="geist-crosshair-tl hidden sm:block" aria-hidden="true"></span>
+		<span class="geist-crosshair-tr hidden sm:block" aria-hidden="true"></span>
+		<span class="geist-crosshair-bl hidden sm:block" aria-hidden="true"></span>
+		<span class="geist-crosshair-br hidden sm:block" aria-hidden="true"></span>
 
-		<a href="/" class="studio-btn-secondary w-fit px-2.5 py-1.5 text-xs">
-			← 返回设计风格库
-		</a>
+		<div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+			<div class="max-w-2xl space-y-2.5">
+				<div class="flex items-center gap-2">
+					<span class="font-mono-code text-[11px] uppercase tracking-[0.08em] text-[var(--fg-muted)]">
+						CURATED RESOURCES
+					</span>
+					<span class="text-[var(--border-strong)]">/</span>
+					<span class="font-mono-code text-[11px] text-[var(--fg-faint)]">
+						{resources.length} RESOURCES
+					</span>
+				</div>
+				<h1
+					class="text-3xl font-semibold leading-[1.1] tracking-[-0.04em] text-[var(--fg-primary)] sm:text-[36px]"
+				>
+					参考资源 / 合集
+				</h1>
+				<p class="text-sm leading-relaxed text-[var(--fg-secondary)]">
+					收录 DESIGN.md 索引仓库、设计系统导航与灵感合集，便于持续扩充你的风格收藏库。
+				</p>
+			</div>
+
+			<a href="/" class="geist-btn-secondary h-9 w-fit px-3.5 text-xs">
+				← 返回设计风格库
+			</a>
+		</div>
 	</section>
 
 	<!-- Filter Bar -->
-	<section class="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+	<section
+		class="flex flex-col gap-3 border-b border-[var(--border-default)] bg-[var(--bg-canvas)] px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6"
+	>
 		<div class="relative w-full sm:max-w-sm">
 			<svg
 				class="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[var(--fg-muted)]"
 				viewBox="0 0 24 24"
 				fill="none"
 				stroke="currentColor"
-				stroke-width="2"
+				stroke-width="1.8"
 			>
-				<circle cx="11" cy="11" r="8"></circle>
-				<path d="m21 21-4.3-4.3"></path>
+				<circle cx="11" cy="11" r="7.5"></circle>
+				<path d="m20 20-3.8-3.8" stroke-linecap="round"></path>
 			</svg>
 			<input
 				id="resource-search-input"
 				type="text"
 				autocomplete="off"
 				placeholder="搜索资源名称、描述或标签…"
-				class="studio-input w-full py-1.5 pr-10 pl-8 text-xs"
+				class="geist-input h-8 w-full pr-9 pl-8 text-xs"
 			/>
-			<kbd class="studio-kbd pointer-events-none absolute top-1/2 right-2 -translate-y-1/2">/</kbd>
+			<kbd class="geist-kbd pointer-events-none absolute top-1/2 right-2 -translate-y-1/2">/</kbd>
 		</div>
 
 		<div class="flex flex-wrap items-center gap-1.5">
@@ -60,7 +77,7 @@ const categories = Array.from(new Set(resources.map((r) => r.data.category)));
 				type="button"
 				data-cat-filter="__all__"
 				data-active="true"
-				class="studio-pill px-2.5 py-1 text-[11px]"
+				class="geist-pill px-2.5 py-1 text-[11px]"
 			>
 				全部
 			</button>
@@ -70,7 +87,7 @@ const categories = Array.from(new Set(resources.map((r) => r.data.category)));
 						type="button"
 						data-cat-filter={cat}
 						data-active="false"
-						class="studio-pill px-2.5 py-1 text-[11px]"
+						class="geist-pill px-2.5 py-1 text-[11px]"
 					>
 						{cat}
 					</button>
@@ -79,10 +96,10 @@ const categories = Array.from(new Set(resources.map((r) => r.data.category)));
 		</div>
 	</section>
 
-	<!-- Resource List Panel -->
-	<section id="resources-panel" class="studio-panel mt-5 overflow-hidden">
+	<!-- Resource List Section -->
+	<section id="resources-panel" class="flex-1 bg-[var(--bg-surface)]">
 		<div
-			class="flex items-center justify-between border-b border-[var(--border-default)] bg-[var(--bg-sidebar)] px-4 py-2.5 font-mono-code text-[11px] text-[var(--fg-muted)]"
+			class="flex items-center justify-between border-b border-[var(--border-default)] bg-[var(--bg-canvas)]/70 px-5 py-2.5 font-mono-code text-[11px] uppercase tracking-wider text-[var(--fg-muted)] sm:px-6"
 		>
 			<span>资源目录</span>
 			<span>
@@ -91,32 +108,35 @@ const categories = Array.from(new Set(resources.map((r) => r.data.category)));
 			</span>
 		</div>
 
-		<ul class="divide-y divide-[var(--border-subtle)]">
+		<ul class="divide-y divide-[var(--border-default)]">
 			{
 				resources.map((entry) => {
 					const r = entry.data;
 					const searchBlob = `${r.title} ${r.description} ${r.category} ${r.tags.join(' ')}`.toLowerCase();
 					return (
 						<li
-							class="flex flex-col gap-3 px-4 py-4 transition-colors hover:bg-[var(--bg-surface-200)]/45 sm:flex-row sm:items-center sm:justify-between"
+							class="flex flex-col gap-4 px-5 py-5 transition-colors hover:bg-[var(--bg-canvas)]/60 sm:flex-row sm:items-center sm:justify-between sm:px-6"
 							data-resource-row
 							data-category={r.category}
 							data-search={searchBlob}
 						>
-							<div class="min-w-0 flex-1 space-y-1.5">
+							<div class="min-w-0 flex-1 space-y-2">
 								<div class="flex flex-wrap items-center gap-2">
 									{r.featured && (
-										<span class="h-2 w-2 rounded-full bg-[var(--brand)]" title="精选资源" />
+										<span
+											class="h-2 w-2 rounded-full bg-[var(--btn-primary-bg)]"
+											title="精选资源"
+										/>
 									)}
 									<a
 										href={r.url}
 										target="_blank"
 										rel="noopener noreferrer"
-										class="text-sm font-semibold text-[var(--fg-primary)] transition-colors hover:text-[var(--brand-text)]"
+										class="text-sm font-semibold tracking-[-0.015em] text-[var(--fg-primary)] transition-colors hover:text-[var(--accent)]"
 									>
 										{r.title}
 									</a>
-									<span class="rounded border border-[var(--brand-border)] bg-[var(--brand-surface)] px-1.5 py-0.5 font-mono-code text-[10px] text-[var(--brand-text)]">
+									<span class="rounded border border-[var(--border-default)] bg-[var(--bg-canvas)] px-1.5 py-0.5 font-mono-code text-[10px] text-[var(--fg-secondary)]">
 										{r.category}
 									</span>
 								</div>
@@ -130,7 +150,7 @@ const categories = Array.from(new Set(resources.map((r) => r.data.category)));
 									<span class="text-[var(--border-strong)]">·</span>
 									<div class="flex flex-wrap gap-1">
 										{r.tags.map((tag) => (
-											<span class="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface-200)]/60 px-1.5 py-0.5 text-[10px] text-[var(--fg-muted)]">
+											<span class="rounded border border-[var(--border-default)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[10px] text-[var(--fg-muted)]">
 												{tag}
 											</span>
 										))}
@@ -141,7 +161,7 @@ const categories = Array.from(new Set(resources.map((r) => r.data.category)));
 							<div class="flex shrink-0 items-center gap-2">
 								<button
 									type="button"
-									class="studio-btn-secondary px-2.5 py-1.5 text-xs"
+									class="geist-btn-secondary h-8 px-3 text-xs"
 									data-copy-text={r.url}
 									data-copy-toast={`已复制「${r.title}」链接`}
 								>
@@ -151,7 +171,7 @@ const categories = Array.from(new Set(resources.map((r) => r.data.category)));
 									href={r.url}
 									target="_blank"
 									rel="noopener noreferrer"
-									class="studio-btn-primary px-2.5 py-1.5 text-xs"
+									class="geist-btn-primary h-8 px-3 text-xs"
 								>
 									访问 ↗
 								</a>
@@ -165,12 +185,12 @@ const categories = Array.from(new Set(resources.map((r) => r.data.category)));
 
 	<div
 		id="resources-empty"
-		class="studio-panel mt-5 hidden flex-col items-center justify-center gap-2 py-12 text-center"
+		class="hidden flex-1 flex-col items-center justify-center gap-2 bg-[var(--bg-surface)] px-6 py-20 text-center"
 	>
 		<p class="text-sm font-medium text-[var(--fg-primary)]">没有找到匹配的资源</p>
 		<p class="text-xs text-[var(--fg-muted)]">尝试清空关键词或切换分类</p>
 	</div>
-</DashboardLayout>
+</SiteLayout>
 
 <script>
 	const searchInput = document.getElementById('resource-search-input') as HTMLInputElement | null;

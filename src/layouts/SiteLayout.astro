@@ -1,0 +1,719 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import { getCollection } from 'astro:content';
+import '../styles/global.css';
+import BrandMark from '../components/BrandMark.astro';
+import CommandMenu from '../components/CommandMenu.astro';
+import { buildStylePrompt } from '../lib/prompt';
+
+interface BreadcrumbItem {
+	label: string;
+	href?: string;
+}
+
+interface Props {
+	title: string;
+	description?: string;
+	activeNav: 'styles' | 'resources';
+	activeStyleSlug?: string;
+	breadcrumbs?: BreadcrumbItem[];
+}
+
+const {
+	title,
+	description = 'Bingwu Design — 个人常用设计风格与 AI 提示词参考目录',
+	activeNav,
+	activeStyleSlug,
+	breadcrumbs = [],
+} = Astro.props;
+
+const GITHUB_REPO_URL = 'https://github.com/bingwu-devkit/bingwu-desgin';
+const GITHUB_REPO_LABEL = 'bingwu-devkit/bingwu-desgin';
+
+const allStyles = (await getCollection('styles')).sort((a, b) => a.data.order - b.data.order);
+const allResources = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order);
+
+const FOOTER_STYLE_LIMIT = 4;
+const footerStyles = allStyles.slice(0, FOOTER_STYLE_LIMIT);
+const hasMoreFooterStyles = allStyles.length > FOOTER_STYLE_LIMIT;
+
+const MOBILE_STYLE_LIMIT = 8;
+const mobileStyles = allStyles.slice(0, MOBILE_STYLE_LIMIT);
+const hasMoreMobileStyles = allStyles.length > MOBILE_STYLE_LIMIT;
+
+const cmdkStyles = allStyles.map((entry) => ({
+	slug: entry.id,
+	title: entry.data.title,
+	tagline: entry.data.tagline,
+	tags: entry.data.tags,
+	accent: entry.data.tokens.accent,
+	prompt: buildStylePrompt(entry.data),
+}));
+
+const cmdkResources = allResources.map((entry) => ({
+	title: entry.data.title,
+	description: entry.data.description,
+	url: entry.data.url,
+	category: entry.data.category,
+	tags: entry.data.tags,
+}));
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title} | Bingwu Design</title>
+		<meta name="description" content={description} />
+		<script is:inline>
+			(function () {
+				try {
+					const saved = localStorage.getItem('bingwu-theme');
+					const pref = saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system';
+					const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+					const isDark = pref === 'dark' || (pref === 'system' && prefersDark);
+					document.documentElement.classList.toggle('dark', isDark);
+					document.documentElement.dataset.themePref = pref;
+				} catch (_) {
+					const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+					document.documentElement.classList.toggle('dark', prefersDark);
+					document.documentElement.dataset.themePref = 'system';
+				}
+			})();
+		</script>
+	</head>
+	<body class="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--fg-primary)] antialiased">
+		<!-- Sticky Vercel Geist Top Navigation Bar -->
+		<header
+			class="sticky top-0 z-30 border-b border-[var(--border-default)] backdrop-blur-md"
+			style="background-color: var(--bg-header);"
+		>
+			<div class="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-6">
+				<!-- Left: Brand + Slash Divider + Context / Primary Nav -->
+				<div class="flex min-w-0 items-center gap-3">
+					<a href="/" class="group flex shrink-0 items-center gap-2.5 text-[var(--fg-primary)]">
+						<BrandMark size={24} class="shrink-0 transition-transform duration-150 group-hover:scale-[1.03]" />
+						<svg
+							class="h-4 w-4 shrink-0 text-[var(--border-strong)]"
+							viewBox="0 0 16 16"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.4"
+							aria-hidden="true"
+						>
+							<path d="M10.5 2.5L5.5 13.5" stroke-linecap="round"></path>
+						</svg>
+						<span class="text-sm font-semibold tracking-[-0.025em]">Bingwu Design</span>
+					</a>
+
+					<!-- Desktop Primary Nav -->
+					<nav class="ml-3 hidden items-center gap-1 md:flex" aria-label="主导航">
+						<a
+							href="/"
+							class={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[13px] transition-colors ${
+								activeNav === 'styles'
+									? 'bg-[var(--bg-subtle)] font-medium text-[var(--fg-primary)]'
+									: 'text-[var(--fg-muted)] hover:bg-[var(--bg-subtle)]/70 hover:text-[var(--fg-primary)]'
+							}`}
+						>
+							<span>设计风格库</span>
+							<span class="font-mono-code text-[11px] text-[var(--fg-faint)]">
+								{allStyles.length}
+							</span>
+						</a>
+						<a
+							href="/resources"
+							class={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[13px] transition-colors ${
+								activeNav === 'resources'
+									? 'bg-[var(--bg-subtle)] font-medium text-[var(--fg-primary)]'
+									: 'text-[var(--fg-muted)] hover:bg-[var(--bg-subtle)]/70 hover:text-[var(--fg-primary)]'
+							}`}
+						>
+							<span>参考资源</span>
+							<span class="font-mono-code text-[11px] text-[var(--fg-faint)]">
+								{allResources.length}
+							</span>
+						</a>
+					</nav>
+				</div>
+
+				<!-- Right: Command Trigger + 3-Way Segmented Theme Switcher + Mobile Menu -->
+				<div class="flex shrink-0 items-center gap-2">
+					<!-- Desktop CmdK Button -->
+					<button
+						type="button"
+						data-open-cmdk
+						class="hidden h-8 cursor-pointer items-center gap-4 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 text-xs text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg-primary)] sm:inline-flex"
+					>
+						<span class="flex items-center gap-1.5">
+							<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+								<circle cx="11" cy="11" r="7.5"></circle>
+								<path d="m20 20-3.8-3.8" stroke-linecap="round"></path>
+							</svg>
+							<span>搜索风格或资源…</span>
+						</span>
+						<kbd class="geist-kbd">⌘K</kbd>
+					</button>
+
+					<!-- Mobile CmdK Icon Button -->
+					<button
+						type="button"
+						data-open-cmdk
+						class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg-primary)] sm:hidden"
+						aria-label="打开快捷搜索"
+					>
+						<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+							<circle cx="11" cy="11" r="7.5"></circle>
+							<path d="m20 20-3.8-3.8" stroke-linecap="round"></path>
+						</svg>
+					</button>
+
+					<!-- GitHub Repository Link -->
+					<a
+						href={GITHUB_REPO_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="访问 GitHub 仓库"
+						title={`GitHub: ${GITHUB_REPO_LABEL}`}
+						class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg-primary)]"
+					>
+						<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+							></path>
+						</svg>
+					</a>
+
+					<!-- Vercel Geist 3-Way Segmented Theme Switcher (System / Light / Dark) -->
+					<div
+						class="inline-flex items-center rounded-full border border-[var(--border-default)] bg-[var(--bg-subtle)] p-0.5"
+						role="radiogroup"
+						aria-label="主题外观切换"
+					>
+						<button
+							type="button"
+							role="radio"
+							aria-checked="true"
+							data-set-theme="system"
+							data-active="false"
+							class="geist-theme-btn"
+							title="跟随系统 (System)"
+							aria-label="跟随系统"
+						>
+							<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+								<rect x="3" y="4" width="18" height="12" rx="2"></rect>
+								<path d="M8 20h8M12 16v4" stroke-linecap="round"></path>
+							</svg>
+						</button>
+						<button
+							type="button"
+							role="radio"
+							aria-checked="false"
+							data-set-theme="light"
+							data-active="false"
+							class="geist-theme-btn"
+							title="浅色模式 (Light)"
+							aria-label="浅色模式"
+						>
+							<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+								<circle cx="12" cy="12" r="4"></circle>
+								<path
+									d="M12 2.5v2m0 15v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2.5 12h2m15 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+									stroke-linecap="round"
+								></path>
+							</svg>
+						</button>
+						<button
+							type="button"
+							role="radio"
+							aria-checked="false"
+							data-set-theme="dark"
+							data-active="false"
+							class="geist-theme-btn"
+							title="深色模式 (Dark)"
+							aria-label="深色模式"
+						>
+							<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+								<path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z" stroke-linejoin="round"></path>
+							</svg>
+						</button>
+					</div>
+
+					<!-- Mobile Nav Dropdown Button -->
+					<button
+						type="button"
+						id="mobile-nav-btn"
+						aria-expanded="false"
+						aria-controls="mobile-nav-panel"
+						aria-label="展开导航菜单"
+						class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg-primary)] md:hidden"
+					>
+						<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+							<path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"></path>
+						</svg>
+					</button>
+				</div>
+			</div>
+
+			<!-- Mobile Dropdown Menu -->
+			<div
+				id="mobile-nav-panel"
+				class="hidden border-t border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-3 md:hidden"
+			>
+				<nav class="space-y-1" aria-label="移动端导航">
+					<a
+						href="/"
+						class={`flex items-center justify-between rounded-md px-3 py-2 text-xs ${
+							activeNav === 'styles' && !activeStyleSlug
+								? 'bg-[var(--bg-subtle)] font-medium text-[var(--fg-primary)]'
+								: 'text-[var(--fg-secondary)] hover:bg-[var(--bg-subtle)]'
+						}`}
+					>
+						<span>设计风格库</span>
+						<span class="font-mono-code text-[11px] text-[var(--fg-faint)]">{allStyles.length}</span>
+					</a>
+					<a
+						href="/resources"
+						class={`flex items-center justify-between rounded-md px-3 py-2 text-xs ${
+							activeNav === 'resources'
+								? 'bg-[var(--bg-subtle)] font-medium text-[var(--fg-primary)]'
+								: 'text-[var(--fg-secondary)] hover:bg-[var(--bg-subtle)]'
+						}`}
+					>
+						<span>参考资源</span>
+						<span class="font-mono-code text-[11px] text-[var(--fg-faint)]">{allResources.length}</span>
+					</a>
+					<a
+						href={GITHUB_REPO_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="flex items-center justify-between rounded-md px-3 py-2 text-xs text-[var(--fg-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--fg-primary)]"
+					>
+						<span>GitHub 仓库</span>
+						<span class="font-mono-code text-[11px] text-[var(--fg-faint)]">↗</span>
+					</a>
+				</nav>
+				<div class="mt-3 border-t border-[var(--border-default)] pt-3">
+					<div class="mb-1.5 px-3 font-mono-code text-[10px] uppercase tracking-wider text-[var(--fg-faint)]">
+						已收录风格
+					</div>
+					<div class="flex flex-wrap gap-1.5 px-2">
+						{
+							mobileStyles.map((entry) => (
+								<a
+									href={`/styles/${entry.id}`}
+									class={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs ${
+										activeStyleSlug === entry.id
+											? 'border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] font-medium text-[var(--btn-primary-fg)]'
+											: 'border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--fg-secondary)]'
+									}`}
+								>
+									<span
+										class="h-2 w-2 rounded-full ring-1 ring-black/15 dark:ring-white/20"
+										style={`background-color:${entry.data.tokens.accent};`}
+									/>
+									{entry.data.title}
+								</a>
+							))
+						}
+						{
+							hasMoreMobileStyles && (
+								<a
+									href="/"
+									class="inline-flex items-center rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono-code text-[11px] text-[var(--fg-muted)]"
+								>
+									全部 {allStyles.length} 套 →
+								</a>
+							)
+						}
+					</div>
+				</div>
+			</div>
+		</header>
+
+		<!-- Optional Sub-Header Breadcrumb Strip (Detail / Subpages) -->
+		{
+			breadcrumbs.length > 0 && (
+				<div class="border-b border-[var(--border-default)] bg-[var(--bg-surface)]">
+					<div class="geist-frame flex h-10 items-center justify-between px-5 sm:px-6">
+						<nav class="flex min-w-0 items-center gap-2 text-xs" aria-label="面包屑导航">
+							<a
+								href="/"
+								class="shrink-0 text-[var(--fg-muted)] transition-colors hover:text-[var(--fg-primary)]"
+							>
+								Bingwu Design
+							</a>
+							{breadcrumbs.map((crumb, idx) => {
+								const isLast = idx === breadcrumbs.length - 1;
+								return (
+									<>
+										<span class="font-mono-code text-[var(--border-strong)]">/</span>
+										{crumb.href && !isLast ? (
+											<a
+												href={crumb.href}
+												class="truncate text-[var(--fg-muted)] transition-colors hover:text-[var(--fg-primary)]"
+											>
+												{crumb.label}
+											</a>
+										) : (
+											<span class="truncate font-medium text-[var(--fg-primary)]">
+												{crumb.label}
+											</span>
+										)}
+									</>
+								);
+							})}
+						</nav>
+						<span class="hidden font-mono-code text-[11px] text-[var(--fg-faint)] sm:inline">
+							GEIST DIRECTORY
+						</span>
+					</div>
+				</div>
+			)
+		}
+
+		<!-- Main Architectural Hairline Frame -->
+		<main class="flex flex-1 flex-col">
+			<div class="geist-frame flex flex-1 flex-col">
+				<slot />
+				<!-- Architectural 48px Breathing Spacer -->
+				<div
+					class="h-12 shrink-0 border-t border-[var(--border-default)] bg-[var(--bg-canvas)]"
+					aria-hidden="true"
+				>
+				</div>
+			</div>
+		</main>
+
+		<!-- Architectural 3-Column Vercel Footer -->
+		<footer class="border-t border-[var(--border-default)] bg-[var(--bg-surface)]">
+			<div class="geist-frame">
+				<!-- Upper 3-Column Grid (Aligned to the 3-column card rhythm) -->
+				<div class="grid grid-cols-1 divide-y divide-[var(--border-default)] md:grid-cols-3 md:divide-x md:divide-y-0">
+					<!-- Col 1: Brand & Positioning -->
+					<div class="px-5 py-8 sm:px-6 md:py-10">
+						<a href="/" class="inline-flex items-center gap-2.5 text-[var(--fg-primary)]">
+							<BrandMark size={20} />
+							<span class="text-sm font-semibold tracking-[-0.02em]">Bingwu Design</span>
+						</a>
+						<p class="mt-3 max-w-[260px] text-xs leading-relaxed text-[var(--fg-muted)]">
+							个人常用设计风格与 AI 提示词目录，聚焦高对比排版与克制工程美学。
+						</p>
+						<a
+							href={GITHUB_REPO_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="mt-4 inline-flex items-center gap-1.5 font-mono-code text-[11px] text-[var(--fg-muted)] transition-colors hover:text-[var(--fg-primary)]"
+						>
+							<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+								<path
+									fill-rule="evenodd"
+									clip-rule="evenodd"
+									d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+								></path>
+							</svg>
+							<span>{GITHUB_REPO_LABEL}</span>
+							<span>↗</span>
+						</a>
+					</div>
+
+					<!-- Col 2: Featured Styles (Capped for Layout Stability) -->
+					<div class="px-5 py-8 sm:px-6 md:py-10">
+						<div class="font-mono-code text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--fg-faint)]">
+							常用风格
+						</div>
+						<ul class="mt-3.5 space-y-2.5 text-xs">
+							{
+								footerStyles.map((entry) => (
+									<li>
+										<a
+											href={`/styles/${entry.id}`}
+											class={`inline-flex items-center gap-2 transition-colors ${
+												activeStyleSlug === entry.id
+													? 'font-medium text-[var(--fg-primary)]'
+													: 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)]'
+											}`}
+										>
+											<span
+												class="h-1.5 w-1.5 shrink-0 rounded-full ring-1 ring-black/15 dark:ring-white/25"
+												style={`background-color:${entry.data.tokens.accent};`}
+											/>
+											<span>{entry.data.title}</span>
+										</a>
+									</li>
+								))
+							}
+							{
+								hasMoreFooterStyles && (
+									<li class="pt-0.5">
+										<a
+											href="/"
+											class="inline-flex items-center gap-1 font-mono-code text-[11px] text-[var(--fg-muted)] transition-colors hover:text-[var(--fg-primary)]"
+										>
+											<span>查看全部 {allStyles.length} 套</span>
+											<span>→</span>
+										</a>
+									</li>
+								)
+							}
+						</ul>
+					</div>
+
+					<!-- Col 3: Navigation & Shortcuts -->
+					<div class="px-5 py-8 sm:px-6 md:py-10">
+						<div class="font-mono-code text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--fg-faint)]">
+							导航与快捷操作
+						</div>
+						<ul class="mt-3.5 space-y-2.5 text-xs">
+							<li>
+								<a
+									href="/"
+									class={`transition-colors ${
+										activeNav === 'styles' && !activeStyleSlug
+											? 'font-medium text-[var(--fg-primary)]'
+											: 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)]'
+									}`}
+								>
+									设计风格库
+								</a>
+							</li>
+							<li>
+								<a
+									href="/resources"
+									class={`transition-colors ${
+										activeNav === 'resources'
+											? 'font-medium text-[var(--fg-primary)]'
+											: 'text-[var(--fg-muted)] hover:text-[var(--fg-primary)]'
+									}`}
+								>
+									参考资源 / 合集
+								</a>
+							</li>
+							<li class="pt-0.5">
+								<button
+									type="button"
+									data-open-cmdk
+									class="inline-flex cursor-pointer items-center gap-2 text-xs text-[var(--fg-muted)] transition-colors hover:text-[var(--fg-primary)]"
+								>
+									<span>快捷命令面板</span>
+									<kbd class="geist-kbd">⌘K</kbd>
+								</button>
+							</li>
+							<li class="flex items-center gap-2 text-xs text-[var(--fg-faint)]">
+								<span>页面内快速筛选</span>
+								<kbd class="geist-kbd">/</kbd>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<!-- Lower Single-Line Baseline Bar -->
+			<div class="border-t border-[var(--border-default)] bg-[var(--bg-canvas)]">
+				<div class="geist-frame flex flex-col gap-3 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+					<div class="flex items-center gap-2 font-mono-code text-[11px] text-[var(--fg-muted)]">
+						<span class="h-1.5 w-1.5 rounded-full bg-[var(--fg-primary)]"></span>
+						<span>Bingwu Design</span>
+						<span class="text-[var(--border-strong)]">/</span>
+						<span class="text-[var(--fg-faint)]">GEIST DIRECTORY</span>
+					</div>
+					<button
+						type="button"
+						data-scroll-top
+						class="inline-flex w-fit cursor-pointer items-center gap-1.5 font-mono-code text-[11px] text-[var(--fg-muted)] transition-colors hover:text-[var(--fg-primary)]"
+					>
+						<span>返回顶部</span>
+						<span>↑</span>
+					</button>
+				</div>
+			</div>
+		</footer>
+
+		<!-- Global Command Palette -->
+		<CommandMenu styles={cmdkStyles} resources={cmdkResources} />
+
+		<!-- Monochrome Vercel Sonner-style Toast -->
+		<div
+			id="geist-toast"
+			role="status"
+			aria-live="polite"
+			class="pointer-events-none fixed right-5 bottom-5 z-50 flex translate-y-2 items-center gap-2.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs font-medium text-[var(--fg-primary)] opacity-0 transition-all duration-150"
+			style="box-shadow: var(--shadow-toast);"
+		>
+			<span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)]">
+				<svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+					<path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"></path>
+				</svg>
+			</span>
+			<span id="geist-toast-text">已复制到剪贴板</span>
+		</div>
+
+		<script>
+			type ThemePref = 'system' | 'light' | 'dark';
+
+			const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+			function getThemePref(): ThemePref {
+				const attr = document.documentElement.dataset.themePref;
+				if (attr === 'light' || attr === 'dark' || attr === 'system') return attr;
+				return 'system';
+			}
+
+			function applyTheme(pref: ThemePref, persist = true) {
+				const isDark = pref === 'dark' || (pref === 'system' && mediaQuery.matches);
+				document.documentElement.classList.toggle('dark', isDark);
+				document.documentElement.dataset.themePref = pref;
+				if (persist) {
+					try {
+						localStorage.setItem('bingwu-theme', pref);
+					} catch (_) {}
+				}
+				document.querySelectorAll<HTMLElement>('[data-set-theme]').forEach((btn) => {
+					const active = btn.dataset.setTheme === pref;
+					btn.dataset.active = String(active);
+					if (btn.getAttribute('role') === 'radio') {
+						btn.setAttribute('aria-checked', String(active));
+					}
+				});
+			}
+
+			// Initial sync
+			applyTheme(getThemePref(), false);
+
+			// Live system preference updates when on 'system'
+			mediaQuery.addEventListener('change', () => {
+				if (getThemePref() === 'system') {
+					applyTheme('system', false);
+				}
+			});
+
+			// Toast helper
+			const toastEl = document.getElementById('geist-toast');
+			const toastTextEl = document.getElementById('geist-toast-text');
+			let toastTimer: number | undefined;
+
+			function showToast(message: string) {
+				if (!toastEl || !toastTextEl) return;
+				toastTextEl.textContent = message;
+				toastEl.classList.remove('opacity-0', 'translate-y-2');
+				toastEl.classList.add('opacity-100', 'translate-y-0');
+				window.clearTimeout(toastTimer);
+				toastTimer = window.setTimeout(() => {
+					toastEl.classList.add('opacity-0', 'translate-y-2');
+					toastEl.classList.remove('opacity-100', 'translate-y-0');
+				}, 2200);
+			}
+
+			// Listen to custom toast & theme events (also used by CommandMenu)
+			document.addEventListener('bingwu:set-theme', (e) => {
+				const detail = (e as CustomEvent<{ pref: ThemePref; notify?: boolean }>).detail;
+				if (!detail) return;
+				applyTheme(detail.pref, true);
+				if (detail.notify) {
+					const labels: Record<ThemePref, string> = {
+						system: '主题已切换为跟随系统',
+						light: '主题已切换为浅色模式',
+						dark: '主题已切换为深色模式',
+					};
+					showToast(labels[detail.pref]);
+				}
+			});
+
+			document.querySelectorAll<HTMLElement>('[data-set-theme]').forEach((btn) => {
+				btn.addEventListener('click', () => {
+					const next = btn.dataset.setTheme as ThemePref | undefined;
+					if (next === 'system' || next === 'light' || next === 'dark') {
+						applyTheme(next, true);
+					}
+				});
+			});
+
+			// Mobile nav dropdown
+			const mobileNavBtn = document.getElementById('mobile-nav-btn');
+			const mobileNavPanel = document.getElementById('mobile-nav-panel');
+			mobileNavBtn?.addEventListener('click', () => {
+				const isHidden = mobileNavPanel?.classList.contains('hidden');
+				mobileNavPanel?.classList.toggle('hidden', !isHidden);
+				mobileNavBtn.setAttribute('aria-expanded', String(Boolean(isHidden)));
+			});
+
+			// Back to top button
+			document.querySelectorAll('[data-scroll-top]').forEach((btn) => {
+				btn.addEventListener('click', () => {
+					window.scrollTo({ top: 0, behavior: 'smooth' });
+				});
+			});
+
+			async function copyToClipboard(text: string): Promise<boolean> {
+				try {
+					if (navigator.clipboard && window.isSecureContext) {
+						await navigator.clipboard.writeText(text);
+						return true;
+					}
+				} catch (_) {}
+				try {
+					const textarea = document.createElement('textarea');
+					textarea.value = text;
+					textarea.style.position = 'fixed';
+					textarea.style.opacity = '0';
+					document.body.appendChild(textarea);
+					textarea.focus();
+					textarea.select();
+					const ok = document.execCommand('copy');
+					document.body.removeChild(textarea);
+					return ok;
+				} catch (_) {
+					return false;
+				}
+			}
+
+			// Universal copy handler
+			document.addEventListener('click', async (e) => {
+				const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-copy-text]');
+				if (!target) return;
+
+				e.preventDefault();
+				e.stopPropagation();
+
+				const text = target.dataset.copyText || '';
+				if (!text) return;
+
+				const ok = await copyToClipboard(text);
+				if (!ok) {
+					showToast('复制失败，请手动复制');
+					return;
+				}
+
+				const toastMsg = target.dataset.copyToast || '已复制到剪贴板';
+				showToast(toastMsg);
+
+				const labelEl = target.querySelector<HTMLElement>('[data-copy-label]');
+				const originalLabel = labelEl?.dataset.originalLabel || labelEl?.textContent || '';
+				if (labelEl && !labelEl.dataset.originalLabel) {
+					labelEl.dataset.originalLabel = originalLabel;
+				}
+
+				target.setAttribute('data-copied', 'true');
+				if (labelEl) labelEl.textContent = '已复制';
+
+				const prevTimer = Number(target.dataset.copyTimer || 0);
+				if (prevTimer) window.clearTimeout(prevTimer);
+
+				const timer = window.setTimeout(() => {
+					target.removeAttribute('data-copied');
+					if (labelEl && labelEl.dataset.originalLabel) {
+						labelEl.textContent = labelEl.dataset.originalLabel;
+					}
+				}, 1600);
+				target.dataset.copyTimer = String(timer);
+			});
+		</script>
+	</body>
+</html>

@@ -3,66 +3,91 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-	--bg-canvas: #fafafa;
-	--bg-sidebar: #f4f4f5;
-	--bg-header: rgba(250, 250, 250, 0.88);
-	--bg-surface: #ffffff;
-	--bg-surface-200: #f3f3f4;
-	--bg-surface-300: #e9e9eb;
-	--bg-control: #ffffff;
+	color-scheme: light;
 
-	--border-subtle: #ededed;
-	--border-default: #dfdfdf;
-	--border-strong: #c7c7c7;
+	--bg-canvas: #fafafa;
+	--bg-surface: #ffffff;
+	--bg-subtle: #f2f2f2;
+	--bg-hover: #ebebeb;
+	--bg-active: #e5e5e5;
+	--bg-header: rgba(250, 250, 250, 0.84);
+	--bg-code: #fafafa;
+
+	--border-subtle: #f0f0f0;
+	--border-default: #ebebeb;
+	--border-strong: #d4d4d4;
+	--border-focus: #171717;
 
 	--fg-primary: #171717;
-	--fg-secondary: #4a4a4a;
-	--fg-muted: #707070;
-	--fg-faint: #9a9a9a;
+	--fg-secondary: #4d4d4d;
+	--fg-muted: #666666;
+	--fg-faint: #8f8f8f;
 
-	--brand: #24b47e;
-	--brand-hover: #1d9a6c;
-	--brand-surface: rgba(36, 180, 126, 0.1);
-	--brand-border: rgba(36, 180, 126, 0.38);
-	--brand-text: #157c56;
-	--brand-on: #ffffff;
+	--btn-primary-bg: #171717;
+	--btn-primary-hover: #383838;
+	--btn-primary-fg: #ffffff;
 
-	--font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
-		'Microsoft YaHei', 'Helvetica Neue', sans-serif;
-	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-		'Liberation Mono', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', monospace;
+	--accent: #0070f3;
+	--accent-hover: #0761d1;
+	--accent-surface: rgba(0, 112, 243, 0.08);
+	--accent-border: rgba(0, 112, 243, 0.28);
+
+	--grid-line: rgba(0, 0, 0, 0.038);
+	--crosshair-color: #a1a1a1;
+
+	--shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.04);
+	--shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.06);
+	--shadow-toast: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+	--font-sans: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+		'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+	--font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+		'Liberation Mono', 'PingFang SC', 'Microsoft YaHei', monospace;
 }
 
 .dark {
-	--bg-canvas: #121212;
-	--bg-sidebar: #171717;
-	--bg-header: rgba(18, 18, 18, 0.86);
-	--bg-surface: #1c1c1c;
-	--bg-surface-200: #212121;
-	--bg-surface-300: #2a2a2a;
-	--bg-control: #181818;
+	color-scheme: dark;
 
-	--border-subtle: #232323;
-	--border-default: #2e2e2e;
-	--border-strong: #3e3e3e;
+	--bg-canvas: #000000;
+	--bg-surface: #0a0a0a;
+	--bg-subtle: #111111;
+	--bg-hover: #1a1a1a;
+	--bg-active: #242424;
+	--bg-header: rgba(0, 0, 0, 0.82);
+	--bg-code: #050505;
 
-	--fg-primary: #fafafa;
-	--fg-secondary: #c4c4c4;
-	--fg-muted: #898989;
-	--fg-faint: #636363;
+	--border-subtle: #1c1c1c;
+	--border-default: #262626;
+	--border-strong: #404040;
+	--border-focus: #ededed;
 
-	--brand: #3ecf8e;
-	--brand-hover: #34b27b;
-	--brand-surface: rgba(62, 207, 142, 0.12);
-	--brand-border: rgba(62, 207, 142, 0.36);
-	--brand-text: #3ecf8e;
-	--brand-on: #121212;
+	--fg-primary: #ededed;
+	--fg-secondary: #a1a1a1;
+	--fg-muted: #888888;
+	--fg-faint: #666666;
+
+	--btn-primary-bg: #ededed;
+	--btn-primary-hover: #ffffff;
+	--btn-primary-fg: #0a0a0a;
+
+	--accent: #52a8ff;
+	--accent-hover: #70b8ff;
+	--accent-surface: rgba(82, 168, 255, 0.12);
+	--accent-border: rgba(82, 168, 255, 0.32);
+
+	--grid-line: rgba(255, 255, 255, 0.045);
+	--crosshair-color: #525252;
+
+	--shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.45);
+	--shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.12);
+	--shadow-toast: 0 10px 30px rgba(0, 0, 0, 0.65);
 }
 
 html {
 	background-color: var(--bg-canvas);
 	color: var(--fg-primary);
 	font-family: var(--font-sans);
+	font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 }
@@ -74,52 +99,126 @@ body {
 	color: var(--fg-primary);
 }
 
+::selection {
+	background-color: var(--accent-surface);
+	color: var(--fg-primary);
+}
+
 .font-mono-code {
 	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
 }
 
-/* Supabase Studio hairline panels & interactive controls */
-.studio-panel {
+/* Architectural hairline frame & hero grid */
+.geist-frame {
+	width: 100%;
+	max-width: 1200px;
+	margin-inline: auto;
+	border-inline: 1px solid var(--border-default);
+}
+
+.geist-grid-pattern {
+	background-image:
+		linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+	background-size: 32px 32px;
+	background-position: -1px -1px;
+}
+
+/* Architectural corner '+' crosshair ticks */
+.geist-crosshair-tl,
+.geist-crosshair-tr,
+.geist-crosshair-bl,
+.geist-crosshair-br {
+	position: absolute;
+	width: 11px;
+	height: 11px;
+	pointer-events: none;
+	z-index: 10;
+}
+
+.geist-crosshair-tl::before,
+.geist-crosshair-tr::before,
+.geist-crosshair-bl::before,
+.geist-crosshair-br::before,
+.geist-crosshair-tl::after,
+.geist-crosshair-tr::after,
+.geist-crosshair-bl::after,
+.geist-crosshair-br::after {
+	content: '';
+	position: absolute;
+	background-color: var(--crosshair-color);
+}
+
+.geist-crosshair-tl::before,
+.geist-crosshair-tr::before,
+.geist-crosshair-bl::before,
+.geist-crosshair-br::before {
+	top: 5px;
+	left: 0;
+	width: 11px;
+	height: 1px;
+}
+
+.geist-crosshair-tl::after,
+.geist-crosshair-tr::after,
+.geist-crosshair-bl::after,
+.geist-crosshair-br::after {
+	top: 0;
+	left: 5px;
+	width: 1px;
+	height: 11px;
+}
+
+.geist-crosshair-tl {
+	top: -6px;
+	left: -6px;
+}
+.geist-crosshair-tr {
+	top: -6px;
+	right: -6px;
+}
+.geist-crosshair-bl {
+	bottom: -6px;
+	left: -6px;
+}
+.geist-crosshair-br {
+	bottom: -6px;
+	right: -6px;
+}
+
+/* Geist Panels & Controls (6px sharp app chrome) */
+.geist-panel {
 	background-color: var(--bg-surface);
 	border: 1px solid var(--border-default);
 	border-radius: 8px;
 }
 
-.studio-card {
-	background-color: var(--bg-surface);
-	border: 1px solid var(--border-default);
-	border-radius: 8px;
-	transition: border-color 150ms ease, background-color 150ms ease;
-}
-
-.studio-card:hover {
-	border-color: var(--border-strong);
-}
-
-.studio-btn-primary {
+.geist-btn-primary {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 0.375rem;
-	background-color: var(--brand);
-	color: var(--brand-on);
-	border: 1px solid transparent;
+	background-color: var(--btn-primary-bg);
+	color: var(--btn-primary-fg);
+	border: 1px solid var(--btn-primary-bg);
 	border-radius: 6px;
 	font-weight: 500;
-	transition: background-color 140ms ease, opacity 140ms ease, border-color 140ms ease;
+	transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
 	cursor: pointer;
 }
 
-.studio-btn-primary:hover {
-	background-color: var(--brand-hover);
+.geist-btn-primary:hover {
+	background-color: var(--btn-primary-hover);
+	border-color: var(--btn-primary-hover);
 }
 
-.studio-btn-secondary {
+.geist-btn-secondary {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 0.375rem;
-	background-color: var(--bg-surface-200);
+	background-color: var(--bg-surface);
 	color: var(--fg-primary);
 	border: 1px solid var(--border-default);
 	border-radius: 6px;
@@ -128,44 +227,48 @@ body {
 	cursor: pointer;
 }
 
-.studio-btn-secondary:hover {
+.geist-btn-secondary:hover {
 	border-color: var(--border-strong);
-	background-color: var(--bg-surface-300);
+	background-color: var(--bg-subtle);
 }
 
-.studio-input {
-	background-color: var(--bg-control);
+.geist-input {
+	background-color: var(--bg-surface);
 	color: var(--fg-primary);
 	border: 1px solid var(--border-default);
 	border-radius: 6px;
-	transition: border-color 140ms ease, box-shadow 140ms ease;
+	transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
 }
 
-.studio-input::placeholder {
+.geist-input::placeholder {
 	color: var(--fg-faint);
 }
 
-.studio-input:focus {
-	outline: none;
-	border-color: var(--brand-border);
-	box-shadow: 0 0 0 2px var(--brand-surface);
+.geist-input:hover {
+	border-color: var(--border-strong);
 }
 
-.studio-kbd {
+.geist-input:focus {
+	outline: none;
+	border-color: var(--border-focus);
+	box-shadow: 0 0 0 3px var(--bg-hover);
+}
+
+.geist-kbd {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	padding: 0.1rem 0.35rem;
+	padding: 0.1rem 0.38rem;
 	font-family: var(--font-mono);
 	font-size: 11px;
-	line-height: 1.2;
+	line-height: 1.25;
 	color: var(--fg-muted);
-	background-color: var(--bg-surface-200);
+	background-color: var(--bg-subtle);
 	border: 1px solid var(--border-default);
 	border-radius: 4px;
 }
 
-.studio-pill {
+.geist-pill {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.3rem;
@@ -173,29 +276,56 @@ body {
 	background-color: var(--bg-surface);
 	color: var(--fg-secondary);
 	border-radius: 6px;
+	font-weight: 500;
 	transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
 	cursor: pointer;
 }
 
-.studio-pill:hover {
+.geist-pill:hover {
 	border-color: var(--border-strong);
+	color: var(--fg-primary);
+	background-color: var(--bg-subtle);
+}
+
+.geist-pill[data-active='true'] {
+	background-color: var(--btn-primary-bg);
+	border-color: var(--btn-primary-bg);
+	color: var(--btn-primary-fg);
+}
+
+/* Segmented 3-way theme switcher */
+.geist-theme-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 9999px;
+	color: var(--fg-muted);
+	border: 1px solid transparent;
+	transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+	cursor: pointer;
+}
+
+.geist-theme-btn:hover {
 	color: var(--fg-primary);
 }
 
-.studio-pill[data-active='true'] {
-	background-color: var(--brand-surface);
-	border-color: var(--brand-border);
-	color: var(--brand-text);
+.geist-theme-btn[data-active='true'] {
+	background-color: var(--bg-surface);
+	color: var(--fg-primary);
+	border-color: var(--border-default);
+	box-shadow: var(--shadow-subtle);
 }
 
-/* Copied feedback state */
+/* Monochrome copied state */
 [data-copied='true'] {
-	border-color: var(--brand-border) !important;
-	background-color: var(--brand-surface) !important;
-	color: var(--brand-text) !important;
+	border-color: var(--btn-primary-bg) !important;
+	background-color: var(--btn-primary-bg) !important;
+	color: var(--btn-primary-fg) !important;
 }
 
-/* Subtle Studio scrollbar */
+/* Crisp subtle scrollbar */
 * {
 	scrollbar-width: thin;
 	scrollbar-color: var(--border-strong) transparent;
