@@ -1,0 +1,199 @@
+---
+import type { StyleEntry } from '../lib/prompt';
+
+interface Props {
+	style: StyleEntry['data'];
+	size?: 'card' | 'detail';
+}
+
+const { style, size = 'card' } = Astro.props;
+const { tokens, cover, title } = style;
+const heightClass = size === 'detail' ? 'h-52' : 'h-40';
+---
+
+<div
+	class={`relative w-full ${heightClass} overflow-hidden select-none`}
+	style={`background-color: ${tokens.bg};`}
+>
+	{
+		cover ? (
+			<img
+				src={cover}
+				alt={`${title} 界面预览`}
+				class="h-full w-full object-cover"
+				loading="lazy"
+			/>
+		) : tokens.styleVariant === 'supabase' ? (
+			<div
+				class="flex h-full w-full flex-col text-[10px]"
+				style={`background:${tokens.bg}; color:${tokens.text};`}
+			>
+				<div
+					class="flex h-7 items-center justify-between px-3"
+					style={`border-bottom:1px solid ${tokens.border}; background:${tokens.surface};`}
+				>
+					<div class="flex items-center gap-1.5">
+						<span class="h-2.5 w-2.5 rounded-[3px]" style={`background:${tokens.accent};`} />
+						<span class="font-mono-code text-[10px] opacity-90">studio / database</span>
+					</div>
+					<span
+						class="rounded px-1.5 py-0.5 font-mono-code text-[9px] font-medium"
+						style={`background:${tokens.accent}; color:${tokens.accentText};`}
+					>
+						Connect
+					</span>
+				</div>
+				<div class="flex flex-1 overflow-hidden">
+					<div
+						class="flex w-12 flex-col gap-2 p-2"
+						style={`border-right:1px solid ${tokens.border}; background:#171717;`}
+					>
+						<div class="h-1.5 w-6 rounded-full" style={`background:${tokens.accent};`} />
+						<div class="h-1.5 w-7 rounded-full opacity-25" style={`background:${tokens.text};`} />
+						<div class="h-1.5 w-5 rounded-full opacity-20" style={`background:${tokens.text};`} />
+						<div class="h-1.5 w-6 rounded-full opacity-20" style={`background:${tokens.text};`} />
+					</div>
+					<div class="grid flex-1 grid-cols-2 gap-2 p-3">
+						<div
+							class="flex flex-col justify-between p-2.5"
+							style={`background:${tokens.surface}; border:1px solid ${tokens.border}; border-radius:${tokens.radiusPx}px;`}
+						>
+							<span class="font-mono-code text-[9px]" style={`color:${tokens.muted};`}>
+								TABLES
+							</span>
+							<div class="space-y-1.5">
+								<div class="h-2 w-12 rounded-sm opacity-85" style={`background:${tokens.text};`} />
+								<div class="h-1.5 w-full rounded-sm opacity-15" style={`background:${tokens.text};`} />
+							</div>
+						</div>
+						<div
+							class="flex flex-col justify-between p-2.5"
+							style={`background:${tokens.surface}; border:1px solid ${tokens.border}; border-radius:${tokens.radiusPx}px;`}
+						>
+							<span class="font-mono-code text-[9px]" style={`color:${tokens.accent};`}>
+								HEALTHY
+							</span>
+							<div class="flex items-end gap-1 pt-2">
+								<span class="h-4 w-2 rounded-xs opacity-35" style={`background:${tokens.accent};`} />
+								<span class="h-6 w-2 rounded-xs opacity-60" style={`background:${tokens.accent};`} />
+								<span class="h-8 w-2 rounded-xs opacity-85" style={`background:${tokens.accent};`} />
+								<span class="h-5 w-2 rounded-xs" style={`background:${tokens.accent};`} />
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		) : tokens.styleVariant === 'vercel' ? (
+			<div
+				class="relative flex h-full w-full flex-col justify-between p-3.5 text-[10px]"
+				style={`background:${tokens.bg}; color:${tokens.text}; background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 20px 20px;`}
+			>
+				<div class="flex items-center justify-between">
+					<div class="flex items-center gap-1.5">
+						<span
+							class="inline-block h-0 w-0 border-x-[5px] border-b-[9px] border-x-transparent"
+							style="border-bottom-color:#ffffff;"
+						/>
+						<span class="font-mono-code text-[10px] tracking-tight opacity-90">vercel / templates</span>
+					</div>
+					<span
+						class="rounded-full px-2 py-0.5 font-mono-code text-[9px] font-medium"
+						style={`background:${tokens.accent}; color:${tokens.accentText};`}
+					>
+						Get Started
+					</span>
+				</div>
+				<div class="space-y-2">
+					<div
+						class="flex items-center justify-between px-2.5 py-1.5 font-mono-code text-[9px]"
+						style={`background:${tokens.surface}; border:1px solid ${tokens.border}; border-radius:${tokens.radiusPx}px;`}
+					>
+						<span class="truncate text-white/90">$ npx create-next-app@latest</span>
+						<span style={`color:${tokens.muted};`}>copy</span>
+					</div>
+					<div class="grid grid-cols-2 gap-1.5">
+						<div
+							class="px-2 py-1.5"
+							style={`background:${tokens.surface}; border:1px solid ${tokens.border}; border-radius:${tokens.radiusPx}px;`}
+						>
+							<div class="text-[9px] font-medium text-white">AI Starter</div>
+							<div class="font-mono-code text-[8px]" style={`color:${tokens.muted};`}>Geist UI</div>
+						</div>
+						<div
+							class="px-2 py-1.5"
+							style={`background:${tokens.surface}; border:1px solid ${tokens.border}; border-radius:${tokens.radiusPx}px;`}
+						>
+							<div class="text-[9px] font-medium text-white">Docs Kit</div>
+							<div class="font-mono-code text-[8px]" style={`color:${tokens.muted};`}>Minimal</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		) : tokens.styleVariant === 'linear' ? (
+			<div
+				class="relative flex h-full w-full flex-col text-[10px]"
+				style={`background: radial-gradient(circle at 80% 0%, rgba(94,106,210,0.24), transparent 58%), ${tokens.bg}; color:${tokens.text};`}
+			>
+				<div
+					class="flex h-7 items-center justify-between px-3"
+					style={`border-bottom:1px solid ${tokens.border};`}
+				>
+					<div class="flex items-center gap-1.5">
+						<span class="h-2 w-2 rounded-full" style={`background:${tokens.accent};`} />
+						<span class="text-[10px] font-medium opacity-90">Active Issues</span>
+					</div>
+					<span
+						class="rounded px-1.5 py-0.5 font-mono-code text-[9px]"
+						style={`background:${tokens.surface}; border:1px solid ${tokens.border}; color:${tokens.muted};`}
+					>
+						⌘K
+					</span>
+				</div>
+				<div class="flex flex-1 flex-col justify-center gap-1.5 p-3">
+					<div
+						class="flex items-center justify-between px-2.5 py-1.5"
+						style={`background:${tokens.surface}; border:1px solid rgba(94,106,210,0.45); border-radius:${tokens.radiusPx}px;`}
+					>
+						<div class="flex items-center gap-2">
+							<span class="font-mono-code text-[9px]" style={`color:${tokens.muted};`}>LIN-42</span>
+							<span class="text-[10px] font-medium">Command menu latency</span>
+						</div>
+						<span class="h-1.5 w-1.5 rounded-full" style={`background:${tokens.accent};`} />
+					</div>
+					<div
+						class="flex items-center justify-between px-2.5 py-1.5 opacity-80"
+						style={`background:${tokens.surface}; border:1px solid ${tokens.border}; border-radius:${tokens.radiusPx}px;`}
+					>
+						<div class="flex items-center gap-2">
+							<span class="font-mono-code text-[9px]" style={`color:${tokens.muted};`}>LIN-39</span>
+							<span class="text-[10px]">Keyboard shortcut map</span>
+						</div>
+						<span class="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+					</div>
+				</div>
+			</div>
+		) : (
+			<div
+				class="flex h-full w-full flex-col justify-between p-3.5 text-[10px]"
+				style={`background:${tokens.bg}; color:${tokens.text};`}
+			>
+				<div class="flex items-center justify-between">
+					<span class="font-mono-code text-[10px] opacity-85">{title}</span>
+					<span
+						class="px-2 py-0.5 text-[9px] font-medium"
+						style={`background:${tokens.accent}; color:${tokens.accentText}; border-radius:${tokens.radiusPx}px;`}
+					>
+						Action
+					</span>
+				</div>
+				<div
+					class="space-y-2 p-2.5"
+					style={`background:${tokens.surface}; border:1px solid ${tokens.border}; border-radius:${tokens.radiusPx}px;`}
+				>
+					<div class="h-2 w-24 rounded-sm opacity-85" style={`background:${tokens.text};`} />
+					<div class="h-1.5 w-36 rounded-sm opacity-30" style={`background:${tokens.muted};`} />
+				</div>
+			</div>
+		)
+	}
+</div>

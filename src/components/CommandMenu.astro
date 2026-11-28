@@ -1,0 +1,305 @@
+---
+export interface CommandStyleItem {
+	slug: string;
+	title: string;
+	tagline: string;
+	tags: string[];
+	accent: string;
+	prompt: string;
+}
+
+export interface CommandResourceItem {
+	title: string;
+	description: string;
+	url: string;
+	category: string;
+	tags: string[];
+}
+
+interface Props {
+	styles: CommandStyleItem[];
+	resources: CommandResourceItem[];
+}
+
+const { styles, resources } = Astro.props;
+---
+
+<div
+	id="cmdk-backdrop"
+	class="fixed inset-0 z-50 hidden items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-[2px]"
+	role="dialog"
+	aria-modal="true"
+	aria-label="全局快捷命令面板"
+>
+	<div
+		id="cmdk-dialog"
+		class="w-full max-w-xl overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl"
+	>
+		<!-- Search Input Row -->
+		<div class="flex items-center gap-2.5 border-b border-[var(--border-default)] px-3.5 py-2.5">
+			<svg
+				class="h-4 w-4 shrink-0 text-[var(--fg-muted)]"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+			>
+				<circle cx="11" cy="11" r="8"></circle>
+				<path d="m21 21-4.3-4.3"></path>
+			</svg>
+			<input
+				id="cmdk-input"
+				type="text"
+				autocomplete="off"
+				placeholder="搜索设计风格、标签、参考资源…"
+				class="w-full bg-transparent text-sm text-[var(--fg-primary)] placeholder:text-[var(--fg-faint)] focus:outline-none"
+			/>
+			<button
+				type="button"
+				id="cmdk-close"
+				class="studio-kbd cursor-pointer hover:text-[var(--fg-primary)]"
+			>
+				ESC
+			</button>
+		</div>
+
+		<!-- Results List -->
+		<div id="cmdk-results" class="max-h-[360px] overflow-y-auto p-2">
+			<div id="cmdk-styles-group">
+				<div
+					class="px-2 py-1.5 font-mono-code text-[11px] uppercase tracking-wider text-[var(--fg-muted)]"
+				>
+					设计风格
+				</div>
+				<div class="space-y-0.5">
+					{
+						styles.map((item) => (
+							<div
+								class="cmdk-item group flex items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left transition-colors hover:bg-[var(--bg-surface-200)] data-[selected=true]:bg-[var(--bg-surface-200)]"
+								data-cmdk-item
+								data-cmdk-group="styles"
+								data-href={`/styles/${item.slug}`}
+								data-search={`${item.title} ${item.tagline} ${item.tags.join(' ')}`.toLowerCase()}
+							>
+								<a
+									href={`/styles/${item.slug}`}
+									class="flex min-w-0 flex-1 items-center gap-2.5"
+								>
+									<span
+										class="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-white/15"
+										style={`background-color:${item.accent};`}
+									/>
+									<div class="min-w-0 flex-1">
+										<div class="flex items-center gap-2">
+											<span class="truncate text-sm font-medium text-[var(--fg-primary)]">
+												{item.title}
+											</span>
+											{item.tags[0] && (
+												<span class="rounded border border-[var(--border-default)] px-1.5 py-0.5 text-[10px] text-[var(--fg-muted)]">
+													{item.tags[0]}
+												</span>
+											)}
+										</div>
+										<p class="truncate text-xs text-[var(--fg-muted)]">{item.tagline}</p>
+									</div>
+								</a>
+								<button
+									type="button"
+									class="studio-btn-secondary shrink-0 px-2 py-1 text-[11px]"
+									data-copy-text={item.prompt}
+									data-copy-toast={`已复制「${item.title}」AI 提示词`}
+								>
+									复制提示词
+								</button>
+							</div>
+						))
+					}
+				</div>
+			</div>
+
+			<div id="cmdk-resources-group" class="mt-2">
+				<div
+					class="px-2 py-1.5 font-mono-code text-[11px] uppercase tracking-wider text-[var(--fg-muted)]"
+				>
+					参考资源 / 合集
+				</div>
+				<div class="space-y-0.5">
+					{
+						resources.map((res) => (
+							<div
+								class="cmdk-item group flex items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left transition-colors hover:bg-[var(--bg-surface-200)] data-[selected=true]:bg-[var(--bg-surface-200)]"
+								data-cmdk-item
+								data-cmdk-group="resources"
+								data-href={res.url}
+								data-external="true"
+								data-search={`${res.title} ${res.description} ${res.category} ${res.tags.join(' ')}`.toLowerCase()}
+							>
+								<a
+									href={res.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="flex min-w-0 flex-1 items-center gap-2.5"
+								>
+									<span class="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[var(--border-default)] bg-[var(--bg-surface-200)] font-mono-code text-[10px] text-[var(--fg-muted)]">
+										↗
+									</span>
+									<div class="min-w-0 flex-1">
+										<div class="flex items-center gap-2">
+											<span class="truncate text-sm font-medium text-[var(--fg-primary)]">
+												{res.title}
+											</span>
+											<span class="rounded border border-[var(--border-default)] px-1.5 py-0.5 font-mono-code text-[10px] text-[var(--fg-muted)]">
+												{res.category}
+											</span>
+										</div>
+										<p class="truncate text-xs text-[var(--fg-muted)]">{res.description}</p>
+									</div>
+								</a>
+								<button
+									type="button"
+									class="studio-btn-secondary shrink-0 px-2 py-1 text-[11px]"
+									data-copy-text={res.url}
+									data-copy-toast={`已复制「${res.title}」链接`}
+								>
+									复制链接
+								</button>
+							</div>
+						))
+					}
+				</div>
+			</div>
+
+			<div
+				id="cmdk-empty"
+				class="hidden py-10 text-center text-xs text-[var(--fg-muted)]"
+			>
+				没有找到匹配的设计风格或资源
+			</div>
+		</div>
+
+		<!-- Footer Hints -->
+		<div
+			class="flex items-center justify-between border-t border-[var(--border-default)] bg-[var(--bg-sidebar)] px-3.5 py-2 text-[11px] text-[var(--fg-muted)]"
+		>
+			<div class="flex items-center gap-3">
+				<span class="flex items-center gap-1"><kbd class="studio-kbd">↑↓</kbd> 选择</span>
+				<span class="flex items-center gap-1"><kbd class="studio-kbd">↵</kbd> 打开</span>
+			</div>
+			<span class="font-mono-code text-[10px]">Bingwu Design Studio</span>
+		</div>
+	</div>
+</div>
+
+<script>
+	const backdrop = document.getElementById('cmdk-backdrop');
+	const dialog = document.getElementById('cmdk-dialog');
+	const input = document.getElementById('cmdk-input') as HTMLInputElement | null;
+	const closeBtn = document.getElementById('cmdk-close');
+	const emptyState = document.getElementById('cmdk-empty');
+	const stylesGroup = document.getElementById('cmdk-styles-group');
+	const resourcesGroup = document.getElementById('cmdk-resources-group');
+	const allItems = Array.from(document.querySelectorAll<HTMLElement>('[data-cmdk-item]'));
+
+	let selectedIndex = 0;
+
+	function getVisibleItems(): HTMLElement[] {
+		return allItems.filter((el) => !el.classList.contains('hidden'));
+	}
+
+	function updateSelection(nextIndex: number) {
+		const visible = getVisibleItems();
+		visible.forEach((el) => el.removeAttribute('data-selected'));
+		if (visible.length === 0) {
+			selectedIndex = -1;
+			return;
+		}
+		selectedIndex = ((nextIndex % visible.length) + visible.length) % visible.length;
+		const active = visible[selectedIndex];
+		active.setAttribute('data-selected', 'true');
+		active.scrollIntoView({ block: 'nearest' });
+	}
+
+	function filterItems(query: string) {
+		const q = query.trim().toLowerCase();
+		let stylesVisible = 0;
+		let resourcesVisible = 0;
+
+		allItems.forEach((el) => {
+			const haystack = el.dataset.search || '';
+			const match = !q || haystack.includes(q);
+			el.classList.toggle('hidden', !match);
+			if (match) {
+				if (el.dataset.cmdkGroup === 'styles') stylesVisible++;
+				if (el.dataset.cmdkGroup === 'resources') resourcesVisible++;
+			}
+		});
+
+		stylesGroup?.classList.toggle('hidden', stylesVisible === 0);
+		resourcesGroup?.classList.toggle('hidden', resourcesVisible === 0);
+		emptyState?.classList.toggle('hidden', stylesVisible + resourcesVisible > 0);
+		updateSelection(0);
+	}
+
+	function openCmdk() {
+		if (!backdrop || !input) return;
+		backdrop.classList.remove('hidden');
+		backdrop.classList.add('flex');
+		input.value = '';
+		filterItems('');
+		requestAnimationFrame(() => input.focus());
+	}
+
+	function closeCmdk() {
+		if (!backdrop) return;
+		backdrop.classList.add('hidden');
+		backdrop.classList.remove('flex');
+	}
+
+	document.querySelectorAll('[data-open-cmdk]').forEach((btn) => {
+		btn.addEventListener('click', openCmdk);
+	});
+
+	closeBtn?.addEventListener('click', closeCmdk);
+	backdrop?.addEventListener('click', (e) => {
+		if (e.target === backdrop) closeCmdk();
+	});
+
+	input?.addEventListener('input', () => filterItems(input.value));
+
+	document.addEventListener('keydown', (e) => {
+		const isOpen = backdrop && !backdrop.classList.contains('hidden');
+
+		if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+			e.preventDefault();
+			if (isOpen) closeCmdk();
+			else openCmdk();
+			return;
+		}
+
+		if (!isOpen) return;
+
+		if (e.key === 'Escape') {
+			e.preventDefault();
+			closeCmdk();
+		} else if (e.key === 'ArrowDown') {
+			e.preventDefault();
+			updateSelection(selectedIndex + 1);
+		} else if (e.key === 'ArrowUp') {
+			e.preventDefault();
+			updateSelection(selectedIndex - 1);
+		} else if (e.key === 'Enter') {
+			const visible = getVisibleItems();
+			const active = visible[selectedIndex];
+			if (!active) return;
+			e.preventDefault();
+			const href = active.dataset.href;
+			const isExternal = active.dataset.external === 'true';
+			if (href) {
+				if (isExternal) window.open(href, '_blank', 'noopener,noreferrer');
+				else window.location.href = href;
+			}
+		}
+	});
+
+	dialog?.addEventListener('click', (e) => e.stopPropagation());
+</script>
