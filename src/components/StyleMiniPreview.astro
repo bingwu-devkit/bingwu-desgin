@@ -329,6 +329,318 @@ const heightClass = size === 'detail' ? 'h-52' : 'h-40';
 					</div>
 				</div>
 			</div>
+		) : tokens.styleVariant === 'cal' ? (
+			<div
+				class="flex h-full w-full flex-col text-[10px]"
+				style={`background:${tokens.bg}; color:${tokens.text};`}
+			>
+				<div
+					class="flex h-7 items-center justify-between px-3"
+					style={`border-bottom:1px solid ${tokens.border}; background:${tokens.surface};`}
+				>
+					<div class="flex items-center gap-1.5">
+						<span class="h-2.5 w-2.5 rounded-full" style={`background:${tokens.accent};`} />
+						<span class="font-mono-code text-[10px] font-medium">Event Types</span>
+					</div>
+					<span
+						class="rounded-md px-1.5 py-0.5 font-mono-code text-[9px] font-medium"
+						style={`background:${tokens.accent}; color:${tokens.accentText};`}
+					>
+						+ New
+					</span>
+				</div>
+				<div class="flex flex-1 overflow-hidden">
+					<div
+						class="flex w-12 flex-col gap-1.5 p-2"
+						style={`border-right:1px solid ${tokens.border}; background:#F5F5F5;`}
+					>
+						<div
+							class="h-2 w-7 rounded-sm"
+							style={`background:${tokens.accent};`}
+						/>
+						<div class="h-1.5 w-6 rounded-sm opacity-25" style={`background:${tokens.text};`} />
+						<div class="h-1.5 w-7 rounded-sm opacity-20" style={`background:${tokens.text};`} />
+						<div class="h-1.5 w-5 rounded-sm opacity-20" style={`background:${tokens.text};`} />
+					</div>
+					<div class="flex flex-1 flex-col justify-center gap-1.5 p-2.5">
+						<div
+							class="flex items-center justify-between px-2.5 py-1.5"
+							style={`background:${tokens.surface}; border:1px solid ${tokens.border}; border-radius:${tokens.radiusPx}px;`}
+						>
+							<div class="min-w-0">
+								<div class="truncate text-[10px] font-semibold">30 Min Meeting</div>
+								<div class="font-mono-code text-[8px]" style={`color:${tokens.muted};`}>
+									/cal/30min · 30m
+								</div>
+							</div>
+							<span
+								class="inline-flex h-3.5 w-6 shrink-0 items-center justify-end rounded-full p-0.5"
+								style={`background:${tokens.accent};`}
+							>
+								<span class="h-2.5 w-2.5 rounded-full bg-white" />
+							</span>
+						</div>
+						<div
+							class="flex items-center justify-between px-2.5 py-1.5"
+							style={`background:${tokens.surface}; border:1px solid ${tokens.border}; border-radius:${tokens.radiusPx}px;`}
+						>
+							<div class="min-w-0">
+								<div class="truncate text-[10px] font-medium">Product Sync</div>
+								<div class="font-mono-code text-[8px]" style={`color:${tokens.muted};`}>
+									/cal/sync · 45m
+								</div>
+							</div>
+							<span
+								class="inline-flex h-3.5 w-6 shrink-0 items-center justify-end rounded-full p-0.5"
+								style="background:#10B981;"
+							>
+								<span class="h-2.5 w-2.5 rounded-full bg-white" />
+							</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		) : tokens.styleVariant === 'resend' ? (
+			<div
+				class="flex h-full w-full flex-col text-[10px]"
+				style={`background: radial-gradient(circle at 80% 0%, rgba(59,158,255,0.22), transparent 55%), ${tokens.bg}; color:${tokens.text};`}
+			>
+				<div
+					class="flex h-7 items-center justify-between px-3"
+					style="border-bottom:1px solid rgba(255,255,255,0.1); background:#0A0A0C;"
+				>
+					<div class="flex items-center gap-1.5">
+						<span class="h-2 w-2 rounded-full" style="background:#11FF99;" />
+						<span class="font-mono-code text-[10px] opacity-90">emails / logs</span>
+					</div>
+					<span
+						class="rounded-md px-1.5 py-0.5 font-mono-code text-[9px] font-medium"
+						style="background:#FCFDFF; color:#000000;"
+					>
+						Send
+					</span>
+				</div>
+				<div class="flex flex-1 overflow-hidden">
+					<div
+						class="flex w-11 flex-col gap-2 p-2"
+						style="border-right:1px solid rgba(255,255,255,0.08); background:#06060A;"
+					>
+						<div class="h-1.5 w-6 rounded-full" style="background:#FCFDFF;" />
+						<div class="h-1.5 w-5 rounded-full opacity-30" style={`background:${tokens.text};`} />
+						<div class="h-1.5 w-6 rounded-full opacity-20" style={`background:${tokens.text};`} />
+						<div class="h-1.5 w-4 rounded-full opacity-20" style={`background:${tokens.text};`} />
+					</div>
+					<div class="flex flex-1 flex-col justify-center gap-1.5 p-2.5">
+						<div
+							class="flex items-center justify-between px-2.5 py-1.5"
+							style={`background:${tokens.surface}; border:1px solid rgba(255,255,255,0.14); border-radius:${tokens.radiusPx}px;`}
+						>
+							<div class="flex min-w-0 items-center gap-1.5">
+								<span class="h-1.5 w-1.5 shrink-0 rounded-full" style="background:#11FF99;" />
+								<span class="truncate font-mono-code text-[9px]">welcome@acme.dev</span>
+							</div>
+							<span
+								class="rounded-full px-1.5 py-0.5 font-mono-code text-[8px]"
+								style="background:rgba(17,255,153,0.14); color:#11FF99;"
+							>
+								200 OK
+							</span>
+						</div>
+						<div
+							class="flex items-center justify-between px-2.5 py-1.5"
+							style={`background:#101012; border:1px solid rgba(255,255,255,0.08); border-radius:${tokens.radiusPx}px;`}
+						>
+							<div class="flex min-w-0 items-center gap-1.5">
+								<span class="h-1.5 w-1.5 shrink-0 rounded-full" style={`background:${tokens.accent};`} />
+								<span class="truncate font-mono-code text-[9px] opacity-85">invoice@acme.dev</span>
+							</div>
+							<span class="font-mono-code text-[8px]" style={`color:${tokens.muted};`}>
+								12ms
+							</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		) : tokens.styleVariant === 'mintlify' ? (
+			<div
+				class="flex h-full w-full flex-col text-[10px]"
+				style={`background:${tokens.bg}; color:${tokens.text};`}
+			>
+				<div
+					class="flex h-7 items-center justify-between px-3"
+					style={`border-bottom:1px solid ${tokens.border}; background:${tokens.bg};`}
+				>
+					<div class="flex items-center gap-1.5">
+						<span class="h-2.5 w-2.5 rounded-full" style={`background:${tokens.accent};`} />
+						<span class="font-mono-code text-[10px] font-medium">docs / quickstart</span>
+					</div>
+					<div class="flex items-center gap-1.5">
+						<span
+							class="rounded-md px-1.5 py-0.5 font-mono-code text-[8px]"
+							style={`background:${tokens.surface}; border:1px solid ${tokens.border}; color:${tokens.muted};`}
+						>
+							Search ⌘K
+						</span>
+						<span
+							class="rounded-full px-1.5 py-0.5 font-mono-code text-[8px] font-semibold"
+							style={`background:${tokens.accent}; color:${tokens.accentText};`}
+						>
+							Get Started
+						</span>
+					</div>
+				</div>
+				<div class="flex flex-1 overflow-hidden">
+					<div
+						class="flex w-13 flex-col gap-1.5 p-2"
+						style={`border-right:1px solid ${tokens.border}; background:#FAFAFA;`}
+					>
+						<div
+							class="flex items-center gap-1 rounded px-1 py-0.5"
+							style={`background:${tokens.surface};`}
+						>
+							<span class="h-1.5 w-1.5 rounded-full" style={`background:${tokens.accent};`} />
+							<span class="h-1.5 w-5 rounded-full" style={`background:${tokens.text};`} />
+						</div>
+						<div class="mx-1 h-1.5 w-6 rounded-full opacity-25" style={`background:${tokens.text};`} />
+						<div class="mx-1 h-1.5 w-5 rounded-full opacity-20" style={`background:${tokens.text};`} />
+						<div class="mx-1 h-1.5 w-6 rounded-full opacity-20" style={`background:${tokens.text};`} />
+					</div>
+					<div class="grid flex-1 grid-cols-5 gap-2 p-2.5">
+						<div class="col-span-3 flex flex-col justify-between gap-1.5">
+							<div
+								class="space-y-1 p-2"
+								style={`background:${tokens.bg}; border:1px solid ${tokens.border}; border-radius:${tokens.radiusPx}px;`}
+							>
+								<span class="font-mono-code text-[8px] font-semibold" style="color:#00B48A;">
+									API REFERENCE
+								</span>
+								<div class="h-2 w-14 rounded-sm opacity-85" style={`background:${tokens.text};`} />
+								<div class="h-1.5 w-full rounded-sm opacity-15" style={`background:${tokens.text};`} />
+							</div>
+							<div class="flex items-center gap-1">
+								<span
+									class="rounded px-1.5 py-0.5 font-mono-code text-[8px]"
+									style={`background:${tokens.surface}; border:1px solid ${tokens.border}; color:${tokens.muted};`}
+								>
+									GET /v1/docs
+								</span>
+								<span
+									class="rounded px-1 py-0.5 font-mono-code text-[8px] font-medium"
+									style="background:rgba(0,212,164,0.16); color:#008F6E;"
+								>
+									200 OK
+								</span>
+							</div>
+						</div>
+						<div
+							class="col-span-2 flex flex-col justify-between p-2 font-mono-code text-[8px]"
+							style={`background:#1C1C1E; color:#FFFFFF; border-radius:${tokens.radiusPx}px;`}
+						>
+							<span style="color:#7CEBCB;">json</span>
+							<div class="space-y-1 opacity-80">
+								<div class="h-1 w-9 rounded-full bg-white/75" />
+								<div class="h-1 w-7 rounded-full" style="background:#00D4A4;" />
+								<div class="h-1 w-8 rounded-full bg-white/45" />
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		) : tokens.styleVariant === 'opencode' ? (
+			<div
+				class="flex h-full w-full flex-col justify-between p-3 font-mono-code text-[10px]"
+				style={`background:${tokens.bg}; color:${tokens.text};`}
+			>
+				<div
+					class="flex items-center justify-between pb-1.5"
+					style={`border-bottom:1px solid ${tokens.border};`}
+				>
+					<span class="text-[9px] font-bold tracking-[0.14em]">OPENCODE</span>
+					<span
+						class="px-1.5 py-0.5 text-[8px] font-medium"
+						style={`background:${tokens.accent}; color:${tokens.accentText}; border-radius:${tokens.radiusPx}px;`}
+					>
+						Download
+					</span>
+				</div>
+				<div
+					class="flex items-center justify-between px-2 py-1 text-[8px]"
+					style={`background:${tokens.surface}; border:1px solid ${tokens.border}; border-radius:${tokens.radiusPx}px;`}
+				>
+					<span class="truncate">$ curl -fsSL opencode.ai/install</span>
+					<span style={`color:${tokens.muted};`}>[+]</span>
+				</div>
+				<div
+					class="flex flex-col justify-between gap-1.5 px-2.5 py-2"
+					style="background:#201D1D; color:#FDFCFC;"
+				>
+					<div class="flex items-center justify-between text-[8px]">
+						<span class="font-bold tracking-wider">TUI · BUILD</span>
+						<span style="color:#9A9898;">tab / ctrl-p</span>
+					</div>
+					<div
+						class="flex items-center justify-between px-2 py-1 text-[8px]"
+						style={`background:#302C2C; border-radius:${tokens.radiusPx}px;`}
+					>
+						<span class="truncate">| &gt; refactor auth middleware</span>
+						<span style="color:#30D158;">READY</span>
+					</div>
+				</div>
+			</div>
+		) : tokens.styleVariant === 'cursor' ? (
+			<div
+				class="flex h-full w-full flex-col justify-between p-3 text-[10px]"
+				style={`background:${tokens.bg}; color:${tokens.text};`}
+			>
+				<div class="flex items-center justify-between">
+					<div class="flex items-center gap-1.5">
+						<span class="h-2.5 w-2.5 rounded-[3px]" style={`background:${tokens.accent};`} />
+						<span class="text-[10px] font-medium tracking-tight">Cursor</span>
+					</div>
+					<span
+						class="px-2 py-0.5 text-[8px] font-medium"
+						style={`background:${tokens.accent}; color:${tokens.accentText}; border-radius:${tokens.radiusPx}px;`}
+					>
+						Download
+					</span>
+				</div>
+				<div
+					class="grid flex-1 grid-cols-5 gap-1.5 overflow-hidden p-2 mt-2"
+					style={`background:${tokens.surface}; border:1px solid ${tokens.border}; border-radius:10px;`}
+				>
+					<div
+						class="col-span-3 flex flex-col justify-between p-2 font-mono-code text-[8px]"
+						style="background:#FAFAF7; border:1px solid #EFEEE8; border-radius:6px;"
+					>
+						<span style={`color:${tokens.muted};`}>editor.ts</span>
+						<div class="space-y-1">
+							<div class="h-1.5 w-14 rounded-xs opacity-75" style={`background:${tokens.text};`} />
+							<div class="h-1.5 w-10 rounded-xs opacity-30" style={`background:${tokens.text};`} />
+							<div class="h-1.5 w-16 rounded-xs" style="background:#DFA88F;" />
+						</div>
+					</div>
+					<div class="col-span-2 flex flex-col justify-between gap-1 py-0.5">
+						<span
+							class="inline-block w-fit rounded-full px-1.5 py-0.5 font-mono-code text-[7px] font-semibold uppercase"
+							style="background:#DFA88F; color:#26251E;"
+						>
+							Thinking
+						</span>
+						<span
+							class="inline-block w-fit rounded-full px-1.5 py-0.5 font-mono-code text-[7px] font-semibold uppercase"
+							style="background:#9FC9A2; color:#26251E;"
+						>
+							Grep
+						</span>
+						<span
+							class="inline-block w-fit rounded-full px-1.5 py-0.5 font-mono-code text-[7px] font-semibold uppercase"
+							style="background:#C0A8DD; color:#26251E;"
+						>
+							Edit
+						</span>
+					</div>
+				</div>
+			</div>
 		) : (
 			<div
 				class="flex h-full w-full flex-col justify-between p-3.5 text-[10px]"

@@ -17,7 +17,7 @@ const styles = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		tagline: z.string(),
-		tags: z.array(z.string()).min(1).max(3),
+		tags: z.array(z.string()).min(1).max(1),
 		referenceNotes: z.array(z.string()).min(1),
 		visualTone: z.string(),
 		interactionStyle: z.string(),
@@ -38,7 +38,19 @@ const styles = defineCollection({
 			accentText: z.string(),
 			radiusPx: z.number(),
 			styleVariant: z
-				.enum(['supabase', 'vercel', 'linear', 'sentry', 'posthog', 'generic'])
+				.enum([
+					'supabase',
+					'vercel',
+					'linear',
+					'sentry',
+					'posthog',
+					'cal',
+					'resend',
+					'mintlify',
+					'opencode',
+					'cursor',
+					'generic',
+				])
 				.default('generic'),
 		}),
 		swatches: z.array(
